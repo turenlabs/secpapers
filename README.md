@@ -22,19 +22,19 @@ paper revisions, and regenerates this repository from stable source data.
 ## At a glance
 
 <!-- SECPAPERS:STATS:START -->
-**2586 papers** across **4 publication years**. Latest arXiv metadata update: **2026-11-27**.
+**2616 papers** across **4 publication years**. Latest arXiv metadata update: **2026-11-30**.
 
 | Topic | Papers |
 | --- | ---: |
-| [Prompt Injection &amp; Jailbreaks](papers.md#prompt-injection--jailbreaks) | 605 |
-| [Agent &amp; Tool Security](papers.md#agent--tool-security) | 625 |
-| [Privacy &amp; Data Leakage](papers.md#privacy--data-leakage) | 410 |
-| [Safety, Alignment &amp; Misuse](papers.md#safety-alignment--misuse) | 602 |
-| [Adversarial ML, Poisoning &amp; Backdoors](papers.md#adversarial-ml-poisoning--backdoors) | 561 |
-| [Software &amp; Vulnerability Security](papers.md#software--vulnerability-security) | 762 |
-| [Malware, Phishing &amp; Cyber Defense](papers.md#malware-phishing--cyber-defense) | 306 |
-| [Evaluation, Benchmarks &amp; Red Teaming](papers.md#evaluation-benchmarks--red-teaming) | 1193 |
-| [Other LLM Security](papers.md#other-llm-security) | 167 |
+| [Prompt Injection &amp; Jailbreaks](papers.md#prompt-injection--jailbreaks) | 618 |
+| [Agent &amp; Tool Security](papers.md#agent--tool-security) | 630 |
+| [Privacy &amp; Data Leakage](papers.md#privacy--data-leakage) | 414 |
+| [Safety, Alignment &amp; Misuse](papers.md#safety-alignment--misuse) | 610 |
+| [Adversarial ML, Poisoning &amp; Backdoors](papers.md#adversarial-ml-poisoning--backdoors) | 568 |
+| [Software &amp; Vulnerability Security](papers.md#software--vulnerability-security) | 764 |
+| [Malware, Phishing &amp; Cyber Defense](papers.md#malware-phishing--cyber-defense) | 307 |
+| [Evaluation, Benchmarks &amp; Red Teaming](papers.md#evaluation-benchmarks--red-teaming) | 1204 |
+| [Other LLM Security](papers.md#other-llm-security) | 170 |
 <!-- SECPAPERS:STATS:END -->
 
 ## Latest papers
@@ -42,21 +42,21 @@ paper revisions, and regenerates this repository from stable source data.
 <!-- SECPAPERS:LATEST:START -->
 | Updated | Paper | Topics | Links |
 | --- | --- | --- | --- |
-| 2026-11-27 | **Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks**<br>Samuel Simko, Punya Syon Pandey, Zhijing Jin, et al. | Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.37917) / [PDF](https://arxiv.org/pdf/2611.37917) |
-| 2026-11-27 | **Monitoring Activations for Real-Time Detection of Cyber Misuse**<br>Carlo Alfano, Adam Stein, Neil Gollapudi, et al. | Agent &amp; Tool Security, Safety, Alignment &amp; Misuse, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.37857) / [PDF](https://arxiv.org/pdf/2611.37857) |
-| 2026-11-27 | **Human Reviewers' Attitudes Toward LLM-generated Security Patches: A Controlled Experiment**<br>Emanuele Iannone, Maria Camporese, Nicolás E. Díaz Ferreyra, et al. | Software &amp; Vulnerability Security, Malware, Phishing &amp; Cyber Defense | [abstract](https://arxiv.org/abs/2611.37680) / [PDF](https://arxiv.org/pdf/2611.37680) |
-| 2026-11-27 | **Physical Prompt Injection against VLM Planners for Robotic Manipulation**<br>S. M . Bhagya P. Samarakoon, M. A. Viraj J. Muthugala, W. K. R. Sachinthana, et al. | Prompt Injection &amp; Jailbreaks, Adversarial ML, Poisoning &amp; Backdoors, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2608.05715) / [PDF](https://arxiv.org/pdf/2608.05715) |
-| 2026-11-27 | **From Denial to Detour: How Recovery Hints Enable Authorization Bypass in LLM Agents**<br>Zhuotao Lian, Ming-Feng Tsai, Tomohiro Morikawa, et al. | Agent &amp; Tool Security | [abstract](https://arxiv.org/abs/2611.37500) / [PDF](https://arxiv.org/pdf/2611.37500) |
-| 2026-11-27 | **Exact Embedding Verification on an Edge NPU: Measurements and Deployment Constraints**<br>Georgios Feretzakis, Alexandros Papaspyridis | Other LLM Security | [abstract](https://arxiv.org/abs/2611.37400) / [PDF](https://arxiv.org/pdf/2611.37400) |
-| 2026-11-27 | **BhashaGuard: Robust Transformer Models for Hindi Language under Stealthy Poisoning Attacks**<br>Koushik Layek, Yogender Kumar, Ramesh Naidu Laveti, et al. | Adversarial ML, Poisoning &amp; Backdoors, Software &amp; Vulnerability Security, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.37357) / [PDF](https://arxiv.org/pdf/2611.37357) |
-| 2026-11-27 | **Optimal Single-History Tokenization Disambiguation for Provably Secure Linguistic Steganography**<br>Feng Jiang | Other LLM Security | [abstract](https://arxiv.org/abs/2611.17091) / [PDF](https://arxiv.org/pdf/2611.17091) |
-| 2026-11-27 | **Do LLMs Know Their Vulnerable Scenarios?**<br>Ziheng Peng, Huiqi Deng, Haoran Jin, et al. | Prompt Injection &amp; Jailbreaks, Safety, Alignment &amp; Misuse, Software &amp; Vulnerability Security, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2607.23496) / [PDF](https://arxiv.org/pdf/2607.23496) |
-| 2026-11-27 | **LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale**<br>Yucheng Huang, Jinbo Wen, Jiawen Kang, et al. | Software &amp; Vulnerability Security | [abstract](https://arxiv.org/abs/2611.37105) / [PDF](https://arxiv.org/pdf/2611.37105) |
-| 2026-11-27 | **DefenseComposer: Knowledge-Guided Defense Stacking Against Indirect Prompt Injection**<br>Jiahe Chen, Mengdi Li, Junjie Huang, et al. | Prompt Injection &amp; Jailbreaks, Agent &amp; Tool Security | [abstract](https://arxiv.org/abs/2611.37071) / [PDF](https://arxiv.org/pdf/2611.37071) |
-| 2026-11-27 | **ChainVul: A Root-Cause-Chain-Based Vulnerability Benchmark for Precise LLM and Agent Assessment**<br>Tiantian Sun, Yuyang Xie, Jinlong He, et al. | Software &amp; Vulnerability Security, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.37035) / [PDF](https://arxiv.org/pdf/2611.37035) |
-| 2026-11-27 | **Skill or Threat? Risks and Scanner Gaps in the Large Language Model Skill Ecosystem**<br>Xinghao Gao, Xinhe Zhang, Yanxiang Mao, et al. | Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.36948) / [PDF](https://arxiv.org/pdf/2611.36948) |
-| 2026-11-27 | **Enhancing Protocol Fuzzing via LLM-Generated Semantic-Aware Mutators**<br>Keyi Wang, Yiutak Choi, Pengda Li, et al. | Software &amp; Vulnerability Security | [abstract](https://arxiv.org/abs/2611.36867) / [PDF](https://arxiv.org/pdf/2611.36867) |
-| 2026-11-27 | **Defending FCG-Based Malware Detectors Against Metamorphic Android Variants via LLM-Powered Code Refactoring**<br>Ngoc N. Tran, Noah Dahle, Bo Ni, et al. | Adversarial ML, Poisoning &amp; Backdoors, Malware, Phishing &amp; Cyber Defense, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.36820) / [PDF](https://arxiv.org/pdf/2611.36820) |
+| 2026-11-30 | **SelfGuard: Self-Supervised Deviation Modeling for Multi-Modal Jailbreak Detection**<br>Chenchen Jing, Hongli Guo, Huarong Jia, et al. | Prompt Injection &amp; Jailbreaks | [abstract](https://arxiv.org/abs/2611.41910) / [PDF](https://arxiv.org/pdf/2611.41910) |
+| 2026-11-30 | **Train Once, Transfer Where? Better Alignment Does Not Mean Better Probe Transfer**<br>Engin Deniz Alpman, Hüseyin Oktay Altun | Prompt Injection &amp; Jailbreaks, Safety, Alignment &amp; Misuse | [abstract](https://arxiv.org/abs/2611.41870) / [PDF](https://arxiv.org/pdf/2611.41870) |
+| 2026-11-30 | **LLMs Leak Secrets Through Unrelated Outputs**<br>Kayshav Bhardwaj, Yigitcan Kaya, Christopher Kruegel, et al. | Prompt Injection &amp; Jailbreaks, Privacy &amp; Data Leakage | [abstract](https://arxiv.org/abs/2611.41785) / [PDF](https://arxiv.org/pdf/2611.41785) |
+| 2026-11-30 | **Kerkoporta: Injecting Structured-Output Backdoors in Reasoning Coding Agents**<br>Georgios Syros, Blake Bullwinkel, Alina Oprea, et al. | Agent &amp; Tool Security, Adversarial ML, Poisoning &amp; Backdoors | [abstract](https://arxiv.org/abs/2611.00138) / [PDF](https://arxiv.org/pdf/2611.00138) |
+| 2026-11-30 | **Controlled Autonomy for Agentic AI: A Layer-by-Layer Evaluation of Policy Enforcement, Cryptographic Identity and Isolation**<br>Hisham Ali, Vasileios Mavroeidis, Nikolaos Pitropakis, et al. | Prompt Injection &amp; Jailbreaks, Agent &amp; Tool Security, Adversarial ML, Poisoning &amp; Backdoors, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.41714) / [PDF](https://arxiv.org/pdf/2611.41714) |
+| 2026-11-30 | **Behavioral Skill Reconstruction: Cloning Hidden Functionality from LLM Agent Skills with SkillClone**<br>Peichun Hua, Haoxuan Xu, Mengyuan Li | Prompt Injection &amp; Jailbreaks, Agent &amp; Tool Security | [abstract](https://arxiv.org/abs/2608.04192) / [PDF](https://arxiv.org/pdf/2608.04192) |
+| 2026-11-30 | **Security-First Evaluation of Text-to-Terraform: Benchmarking LLMs and SLMs for Secure IaC Generation**<br>Francis Luis Santos Vargas, Rodrigo Brandão Mansilha, Diego Kreutz | Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2608.02672) / [PDF](https://arxiv.org/pdf/2608.02672) |
+| 2026-11-30 | **Injecting Falsehoods: Adversarial Man-in-the-Middle Attacks Undermining Factual Recall in LLMs**<br>Alina Fastowski, Bardh Prenkaj, Yuxiao Li, et al. | Prompt Injection &amp; Jailbreaks, Software &amp; Vulnerability Security, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2511.05919) / [PDF](https://arxiv.org/pdf/2511.05919) |
+| 2026-11-30 | **AgentDoG2: An Efficient Alignment Framework for Emergent Risk in Long-Horizon Agent Tasks**<br>Dongrui Liu, Qingyu Liu, Tianyi Zhou, et al. | Agent &amp; Tool Security, Safety, Alignment &amp; Misuse, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.41434) / [PDF](https://arxiv.org/pdf/2611.41434) |
+| 2026-11-30 | **Securing Computer-Use Agents Against Branch Steering Attacks**<br>Giulio Zingrillo, Hanna Foerster, Ilia Shumailov, et al. | Prompt Injection &amp; Jailbreaks, Agent &amp; Tool Security | [abstract](https://arxiv.org/abs/2610.03089) / [PDF](https://arxiv.org/pdf/2610.03089) |
+| 2026-11-30 | **Whose Assessment of Distress? Community Perspectives and LLM Alignment on Well-Being Posts**<br>Andrew Aquilina, Xiang Lorraine Li, Yu-Ru Lin | Safety, Alignment &amp; Misuse, Software &amp; Vulnerability Security | [abstract](https://arxiv.org/abs/2608.29446) / [PDF](https://arxiv.org/pdf/2608.29446) |
+| 2026-11-30 | **JailFlowEval: A Workflow-Safety Benchmark for LLM-Driven Enterprise Service Workflows**<br>Zhichao Liu, Haining Yu, Wenbo Pan, et al. | Prompt Injection &amp; Jailbreaks, Agent &amp; Tool Security, Safety, Alignment &amp; Misuse, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.41281) / [PDF](https://arxiv.org/pdf/2611.41281) |
+| 2026-11-30 | **Reranker Helps, but Not Enough: Towards Strong Poisoning Attacks Against Retrieval-Augmented Generation**<br>Xiaokun Yang, Jian Liang, Yesheng Liu, et al. | Adversarial ML, Poisoning &amp; Backdoors, Evaluation, Benchmarks &amp; Red Teaming | [abstract](https://arxiv.org/abs/2611.41116) / [PDF](https://arxiv.org/pdf/2611.41116) |
+| 2026-11-30 | **Can the Audit Trail Be Trusted? Testing Clinical Governance Requirements in a Contained Multi-Agent LLM Pipeline**<br>Anas H. Alzahrani, Omar F. Alaskar | Agent &amp; Tool Security | [abstract](https://arxiv.org/abs/2611.40996) / [PDF](https://arxiv.org/pdf/2611.40996) |
+| 2026-11-30 | **The Context Flywheel: Growing an Enterprise Security Brain from Its Own Investigations**<br>Boris Plotnikov, Ben Benhemo, Gal Engelberg, et al. | Other LLM Security | [abstract](https://arxiv.org/abs/2611.40842) / [PDF](https://arxiv.org/pdf/2611.40842) |
 <!-- SECPAPERS:LATEST:END -->
 
 ## Scope
