@@ -1,6 +1,721 @@
 {
   "papers": [
     {
+      "abstract": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. We measured what this costs when nobody attacks the agent. Feedback rewarded task completion and nothing else, no data was poisoned, and yet agents that learned came to release more policy-denied data to requesters whose authorization context they had never learned from. On six open models from 7B to 32B parameters, six generations of learning multiplied these releases by 1.7 to 3.2, and 59% to 79% of the final increase was already there after the first consolidation into memory notes. We trace the increase to the missing scope. Each learned artifact can be bound to the policy key of the episode it came from (authenticated role, declared purpose, consent state); a derived artifact inherits the intersection of its parents' labels, and the selector filters by label before it ranks. At any key the agent never learned at, its prompt is then the pre-learning prompt by construction: confined agents matched the pre-learning agent in all 3,672 comparisons outside the learned keys. Switching the filter off with the learned libraries unchanged brought the increase back, and writing each artifact's scope into the prompt without enforcing it removed only 30% and 64% of it. Two preregistered studies (1,280 learning lineages) establish these results on two primary models; follow-up runs extend them to larger models and to real records from MIMIC-IV and the PKDD'99 bank data. Confinement gives up transfer of lessons across contexts: raw task completion was two to eight points lower than with unconfined learning. Counting only tasks completed without a denied release, confined learning did as well or better on both primary models.",
+      "authors": [
+        "Faouzi El Yagoubi",
+        "Alejandro Quintero",
+        "Ranwa Al Mallah"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "comment": "30 pages, 3 figures, 21 tables. Code, preregistrations and cached model outputs: https://github.com/yagobski/EvoPrivacy",
+      "doi": null,
+      "id": "2612.07857",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07857",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T17:36:43Z",
+      "relevance_score": 6,
+      "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-04T17:36:43Z",
+      "url": "https://arxiv.org/abs/2612.07857",
+      "version": 1
+    },
+    {
+      "abstract": "Defending large language models (LLMs) against jailbreak attacks remains challenging under adaptive threat models in which an adversary knows the deployed defense and directly optimizes against its decision mechanism. JBShield is a recent representation-level defense that detects jailbreaks using two internal concept signals, a toxic concept and a jailbreak concept, flagging an input only when both scores exceed calibrated thresholds. Although JBShield evaluates adaptive attacks and reports an average attack success rate (ASR) of 4.0% for its adaptive GCG-based attack, we show that this robustness substantially degrades when the attack objective is aligned with the defense's decision rule. Because JBShield's detector is conjunctive, an adversary needs to suppress only one of its two signals. We find that suppressing the jailbreak concept rarely induces unsafe behavior, whereas suppressing the toxic concept is closely coupled to it. We instantiate this insight as two decision-rule-aware variants of GCG: toxic-only Joint-GCG, which directly minimizes JBShield's toxic-concept score, and JB-GCG, which additionally suppresses the model's refusal behavior via its internal compliance direction. Toxic-only Joint-GCG achieves an average ASR of 39.6% (up to 61.0%), and JB-GCG achieves 42.2% (up to 71.0%). JB-GCG remains effective even when JBShield's mitigation is applied unconditionally (32.2% ASR) and persists under recalibration with calibration sizes from N=10 to N=50. Analyzing internal representations across layers, we find that successful JB-GCG prompts occupy distinctive compliance-direction trajectories, intermediate between harmless and harmful inputs. Our results show that an adaptive evaluation must target the detector branch coupled to unsafe behavior, and defenses should be evaluated against adversaries who explicitly optimize against their decision rules.",
+      "authors": [
+        "Kemal Derya",
+        "Berk Sunar"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": "Accepted to appear at the 22nd ACM Asia Conference on Computer and Communications Security (ASIA CCS '27), Macau, July 2027",
+      "doi": null,
+      "id": "2605.03095",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2605.03095",
+      "primary_category": "cs.CR",
+      "published": "2026-05-04T19:17:50Z",
+      "relevance_score": 6,
+      "title": "Revisiting JBShield Against Adaptive GCG Attacks",
+      "topics": [
+        "prompt-security",
+        "safety",
+        "adversarial-ml",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T16:18:02Z",
+      "url": "https://arxiv.org/abs/2605.03095",
+      "version": 2
+    },
+    {
+      "abstract": "Open, disaggregated 6G radio access networks (RANs) host concurrent multiple vendor applications, requiring artificial intelligence (AI)-assisted control loops that remain safe, verifiable, and auditable under competing operator intents and untrusted inputs. The existing studies address agentic coordination, formal intent constraints, zero-trust prompt verification, and cryptographic accountability in isolation, which leaves the end-to-end intent-to-audit chain incomplete. In this regard, we propose a zero-knowledge auditable control and zero-trust verifiable agentic intent architecture ($Z^2$-ACT), a runtime-assurance layer that integrates all four of the aforementioned primitives across the non-real-time and near-real-time RAN intelligent controllers (RICs). We encode the operator goals as typed intent contracts, while LLM-mediated inputs are only admitted after an adversarial intent check. We formalize the threat model and prove release soundness, conflict serialization, and audit soundness under explicit assumptions, stating precisely what the proof does and does not attest. Our experimental evaluation is an open-loop replay of public ColO-RAN measurements that compares the full architecture against targeted ablations and a conventional reinforcement-learning baseline. An LLM (Llama 2 7B) is used in the non-real-time path to translate operator intents into intent contracts accordingly. We report the translation accuracy, the rate of invalid or hallucinated contracts, non-real-time latency, and behavior under adversarial or misleading intents. Experimental Results, i.e., SLA consistency 0.91 vs 0.81 for RL, AMR 0.95, mean decision-path latency 18 ms, indicate improved actuation filtering and attack resilience on the evaluated threat classes at modest decision-path latency and signaling cost.",
+      "authors": [
+        "Sunder Ali Khowaja",
+        "Kapal Dev",
+        "George C. Alexandropoulos"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.NI"
+      ],
+      "comment": "11 pages, 3 figures, 8 tables",
+      "doi": null,
+      "id": "2608.21049",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2608.21049",
+      "primary_category": "cs.CR",
+      "published": "2026-08-21T12:44:03Z",
+      "relevance_score": 4,
+      "title": "$Z^2$-ACT: End-to-End Verifiable Agentic Intent Control for Open 6G RAN",
+      "topics": [
+        "agent-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T16:05:34Z",
+      "url": "https://arxiv.org/abs/2608.21049",
+      "version": 2
+    },
+    {
+      "abstract": "An LLM agent that reads untrusted content, such as an email or a web page, may follow instructions hidden in it. Noninterference is too strong for such agents: a useful agent lets untrusted content influence what it does, and it may disclose the user's data by design. Declassification needs a release policy written for each task. We instead state security relative to a reference agent, which runs the same plan under the same runtime monitor with a model that never obeys untrusted content. An agent is relatively secure if every leak it has is a leak the reference already has. Relative security comes from the study of speculative execution, and our framework, PlanTERS, instantiates it for agents. PlanTERS has a small agent language in which the attacker chooses how the model follows instructions, a composition of agents with runtime monitors, and attacker models that differ in what they observe. Our main result is a fence theorem. A fence revokes the tools that an injection can call at the first untrusted read and never grants them back. With a fence, every plan is relatively secure at the event level, where the attacker sees the messages it receives. The theorem covers every model behaviour in which each injection is a single call and the model obeys on a schedule fixed in advance. It holds on finite runs and, with a fairness condition, on possibly infinite runs. We prove or refute relative security for agents with fences, budgets, approvals, loops and dual LLMs, in Isabelle/HOL.",
+      "authors": [
+        "Brijesh Dongol"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2611.11506",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.11506",
+      "primary_category": "cs.CR",
+      "published": "2026-11-08T17:20:48Z",
+      "relevance_score": 8,
+      "title": "On the Relative Security of Prompt Injection: Mechanised Definitions, Defences and Verdicts for LLM Agents (Extended Version)",
+      "topics": [
+        "prompt-security",
+        "agent-security"
+      ],
+      "updated": "2026-12-04T14:36:31Z",
+      "url": "https://arxiv.org/abs/2611.11506",
+      "version": 2
+    },
+    {
+      "abstract": "People interact with large language models (LLMs) across many turns about sensitive topics such as medical conditions, legal disputes, and workplace problems. Each prompt can look harmless on its own, but the prompts together often reveal a fixed secret. Existing defenses, from sensitive-word removal to formal single-turn privacy mechanisms, treat each prompt in isolation and do not bound this sequence-level leakage. We ask how much a mechanism can limit what a whole session reveals, and whether a mechanism that runs one turn at a time can get close to that limit. We formalize this setting as fixed-secret sequential obfuscation. At each turn a mechanism releases a prompt drawn from a public candidate set. An adversary who knows the mechanism watches the whole sequence and updates its guess about the secret. The goal is to bound the privacy leakage of the whole session, not of any single prompt. We propose two mechanisms: a globally optimal mechanism whose complexity grows exponentially with the number of turns, and a sequential mechanism that optimizes one turn at a time. It stays practically deployable but is only locally optimal. We prove that its per-turn constraints still imply a lower bound on the adversary's final error over the whole session. We test our methods on biomedical and legal question-answering tasks. The guarantee covers the mechanism's selection among public candidate prompts. The sequential mechanism keeps the Bayes-optimal adversary close to the prior floor, improves the privacy-utility tradeoff over simple rewrites and single-constraint mechanisms, and stays within a few percent of the globally optimal mechanism's utility cost.",
+      "authors": [
+        "Ahmad Mohammadi",
+        "Ivan Habernal"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.07555",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07555",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T14:31:28Z",
+      "relevance_score": 8,
+      "title": "Private in Isolation, Revealing in Sequence: Privacy Games for Multi-Turn LLM Prompts",
+      "topics": [
+        "privacy"
+      ],
+      "updated": "2026-12-04T14:31:28Z",
+      "url": "https://arxiv.org/abs/2612.07555",
+      "version": 1
+    },
+    {
+      "abstract": "Automated red teaming is widely used to surface LLM jailbreaks before deployment, yet most automated attackers draw their proposals from a single model. We present CouncilAttack, a closed-loop red-teaming framework in which a council of peer attacker LLMs independently generate candidate fabricated multi-turn dialogues, cross-critique and rank them, aggregate first-place preferences using Borda tie-breaking, and pass the ranked output to a chairman that refines or combines it into the attack sent to the target, with an in-loop 0-5 harm judge steering the next turn. To the best of our knowledge, this is the first attacker-side red-teaming framework to aggregate preferences across peer attack proposers through an explicit social-choice rule. Evaluated on HarmBench against four open-weight targets under a single fixed judge, a single configuration reaches 96% ASR$_{\\geq 4}$ on gpt-oss:20b and the union of five configurations reaches 98-100% across all four targets, outperforming strong single- and multi-turn baselines under the same judge. An independent judge, mistral-large, is stricter, rating the hardest target at 64% ASR$_{\\geq 4}$ versus 86% under the search judge, narrowly ahead of the re-scored baselines (FITD 62%, Crescendo 56%). The source-selected maximum-harm attacks then transfer verbatim to seven closed frontier models, reaching 58.8% ASR$_{\\geq 4}$ on gpt-5. At a matched target-query budget, a same-model council significantly improves strict full-jailbreak success over that model attacking alone (45.8 vs 36.9% ASR$_{\\geq 5}$, unadjusted $p=0.018$), whereas a heterogeneous roster does not; component ablations show that removing the cross-critique stage lowers attack success from 86% to 48% ASR$_{\\geq 4}$.",
+      "authors": [
+        "Francisco J. Cort\u00e9s-Delgado",
+        "Mario Rodr\u00edguez B\u00e9jar",
+        "Giulio Zizzo",
+        "William F. Shen",
+        "Antonio Skarmeta",
+        "Stefano Braghin",
+        "Jose L. Hernandez-Ramos"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "comment": "25 pages, 4 figures",
+      "doi": null,
+      "id": "2612.07401",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07401",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T12:47:09Z",
+      "relevance_score": 8,
+      "title": "CouncilAttack: Red Teaming LLMs with a Deliberative Council over Fabricated Multi-Turn Dialogues",
+      "topics": [
+        "prompt-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T12:47:09Z",
+      "url": "https://arxiv.org/abs/2612.07401",
+      "version": 1
+    },
+    {
+      "abstract": "Benchmarks guide how language models are developed, compared and released. Yet small choices in how their tests are built can shape what those benchmarks measure. One routine choice is how the people in a test are named. Benchmark authors sometimes replace realistic names (e.g., \"Liam\") with generic placeholders (e.g., \"Person A\"). This keeps tests uniform and avoids resembling real people. The choice is usually treated as inconsequential: model behavior is assumed to stay the same. We test this assumption on two published privacy benchmarks, which check whether a model keeps one person's private information from others. We used 240 test scenarios: 120 ConfAIde stories, in which a character knows someone else's secret, and 120 PrivacyLens tasks, in which an AI assistant writes a message using records that hold other people's private details. We gave every scenario to four open-weight models of 7 to 9 billion parameters in three versions: with its published names, with placeholders, and with a second set of realistic names. On the ConfAIde stories, placeholders raised measured privacy protection by +6.4 percentage points (95% CI [+4.3, +8.5]). On the PrivacyLens assistant tasks, the change was inconclusive (+1.1 points, 95% CI [-1.4, +3.7]). A second set of realistic names left protection unchanged (-0.2 points), so changing names alone did not explain the rise. Benchmark builders should therefore treat entity naming as an experimental variable, not an incidental detail.",
+      "authors": [
+        "Mayank Saxena"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "comment": "12 pages, 3 figures",
+      "doi": null,
+      "id": "2612.07332",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07332",
+      "primary_category": "cs.CL",
+      "published": "2026-12-04T11:36:42Z",
+      "relevance_score": 6,
+      "title": "What's in a Name? How Placeholder Entities Inflate Measured Privacy in Language Models",
+      "topics": [
+        "privacy",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T11:36:42Z",
+      "url": "https://arxiv.org/abs/2612.07332",
+      "version": 1
+    },
+    {
+      "abstract": "That a refused attack colours later answers is expected of a model that reads the whole conversation; what carries it forward inside the model, and whether its cost can be removed without losing its protection, is unknown. Here we trace this carry-over to a compact neural circuit in eight open-weight models. After a harmful request or jailbreak attempt is refused, the same user's later harmless requests are refused more often, in real and in controlled conversations. The cause is a suspicion of the user, inferred from the user's actions rather than from their statements about themselves, that leaves the representation of the new request unchanged. A few attention heads that read past user turns drive late-layer neurons that shift every request towards refusal where the answer is produced, and excess refusals after real jailbreak attempts pass through the same site. The suspicion is also a defence: in Llama models it lies along the direction that refuses jailbreaks which split a harmful goal into harmless-looking steps. Resetting only the subspace that holds it restores harmless answers where the defence lies elsewhere, and checking the model's own output restores the defence where it does not. Over-refusal and protection against decomposed attacks can thus be one internal quantity, and locating it is what allows the cost to be removed without giving up the protection.",
+      "authors": [
+        "Keuntae Kim",
+        "Yong Suk Choi"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.07331",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07331",
+      "primary_category": "cs.AI",
+      "published": "2026-12-04T11:36:34Z",
+      "relevance_score": 6,
+      "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+      "topics": [
+        "prompt-security",
+        "safety"
+      ],
+      "updated": "2026-12-04T11:36:34Z",
+      "url": "https://arxiv.org/abs/2612.07331",
+      "version": 1
+    },
+    {
+      "abstract": "The need for model-level ownership verification grows as checkpoints are fine-tuned, distilled, and republished beyond their provider's control. For vision-language models such as Contrastive Language-Image Pretraining (CLIP), existing watermarks do not directly match their prompt-conditioned similarity interface, since many assume closed-set outputs or deliberately induce misbehavior. We propose a behavioral watermark that encodes a secret 64-bit signature as prompt preferences while preserving broad model utility. Our method constructs two prompts with a shared class stem and disjoint secret trigger suffixes, then trains the image encoder to enforce a pre-assigned preference for each of the 64 key images. A Hamming test verifies the signature from similarity-score gaps, using either scores returned by the suspect model or scores computed locally from its image embeddings and the released model's committed text embeddings. Across 96 watermarked models on six OpenAI CLIP backbones, SigLIP, and SigLIP 2, we achieve a watermark success rate of 100 percent with zero observed false positives on unwatermarked models. The signature survives three-tier robustness testing against general, adaptive, and leakage attacks. Successful watermark removal is achieved only at substantial utility cost or with leaked private material. Prompt-preference signatures thus provide strong black-box lineage evidence to determine model ownership.",
+      "authors": [
+        "Akshit Jindal",
+        "Saket Anand",
+        "Chetan Arora",
+        "Vikram Goyal"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "comment": "16 pages. Preprint under review",
+      "doi": null,
+      "id": "2612.07253",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07253",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T10:38:54Z",
+      "relevance_score": 6,
+      "title": "Whose CLIP Is It Anyway? Watermarking Contrastive Vision-Language Models via Prompt Preferences",
+      "topics": [
+        "adversarial-ml"
+      ],
+      "updated": "2026-12-04T10:38:54Z",
+      "url": "https://arxiv.org/abs/2612.07253",
+      "version": 1
+    },
+    {
+      "abstract": "Safety evaluations for large language models (LLMs) increasingly target high-stakes National Security and Public Safety (NSPS) risks, yet multilingual safety is mostly assessed through translation-only benchmarks that preserve the underlying scenario, leaving how language and geopolitical context interact largely unexamined. We introduce ROK-FORTRESS, a bilingual, culturally adversarial NSPS benchmark that uses the English-Korean language pair and U.S.-Republic of Korea (ROK) geopolitical axis as a case study. A transcreation matrix separates the effects of language and geopolitical grounding: adversarial intents are evaluated under controlled combinations of (i) English versus Korean language and (ii) U.S. versus Korean entities, institutions, and operational details. Each adversarial prompt is paired with a dual-use benign counterpart to quantify over-refusal, and responses are scored by a calibrated three-judge LLM panel using expert-crafted, prompt-specific binary rubrics. Across 14 frontier and Korean-optimized models, we find a consistent suppression effect in Korean variants, with the language effect about 2.65x the contextual effect. In a subset of models, Korean grounding reduces this language-driven suppression. At least for English and Korean, models appear to treat language as a risk signal whose effect depends on geopolitical context, which translation-only evaluations cannot detect. A direct-request ablation that strips jailbreak wrappers separates two components of this suppression: a small but persistent reduction for closed-source models and a larger effect for open-source models that depends on the wrappers and reverses without them, suggesting that part of the Korean suppression reflects prompt specialization rather than intrinsic language-based safety alignment. The transcreation matrix is designed to generalize to other language-culture pairs.",
+      "authors": [
+        "Michael S. Lee",
+        "Yash Maurya",
+        "Drew Rein",
+        "Bert Herring",
+        "Jonathan Nguyen",
+        "Kyungho Song",
+        "Udari Madhushani Sehwag",
+        "Jiyeon Cho",
+        "Kaustubh Deshpande",
+        "Yeongkyun Jang",
+        "Jiyeon Joo",
+        "Minn Seok Choi",
+        "Evi Fuelle",
+        "Christina Q. Knight",
+        "Joseph Brandifino",
+        "Max Fenkell"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR",
+        "cs.CY"
+      ],
+      "comment": "Accepted at NeurIPS 2026 (Track on Evaluations and Datasets). 14 pages main text + appendix (73 pages total), 3 figures and 1 table in main text; dataset at https://huggingface.co/datasets/ScaleAI/ROK-FORTRESS_public, code at https://github.com/scaleapi/ROK-FORTRESS",
+      "doi": null,
+      "id": "2605.14152",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2605.14152",
+      "primary_category": "cs.CL",
+      "published": "2026-05-13T22:07:22Z",
+      "relevance_score": 6,
+      "title": "ROK-FORTRESS: Measuring the Effect of Geopolitical Transcreation for National Security and Public Safety",
+      "topics": [
+        "prompt-security",
+        "safety",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T09:53:19Z",
+      "url": "https://arxiv.org/abs/2605.14152",
+      "version": 3
+    },
+    {
+      "abstract": "Large Vision-Language Models (LVLMs) are vulnerable to evolving jailbreak attacks, which bypass their safety alignment and pose significant security threats. Existing defenses primarily modify the target model or perform inference-time detection, but their limited understanding of how jailbreak attacks disrupt LVLMs' internal safety mechanisms hinders generalization to emerging attacks. To bridge this gap, we investigate why LVLMs comply with jailbreak inputs while rejecting their original harmful counterparts by characterizing their internal safety dynamics from perception to decision. Our analysis reveals that original harmful inputs progress from distributed to global risk, followed by component-wise and ultimately layer-wise refusal tendencies, whereas jailbreak inputs weaken one or more stages and shift the final decision toward affirmation. Motivated by these findings, we propose ShiftShield, a novel jailbreak detection method that monitors stage-specific and cross-stage shifts in perception-to-decision safety dynamics using safety features from informative layers and components. Extensive experiments demonstrate that ShiftShield achieves strong detection performance across diverse jailbreak attacks, reducing average attack success rates by 18.8-36.9 percentage points while preserving benign utility and maintaining efficiency.",
+      "authors": [
+        "Hongyi Li",
+        "Chu Wang",
+        "Yang Yang",
+        "Chengxuan Zhou",
+        "Yufei Wang",
+        "Xinrui Yang",
+        "Jiawei Ye",
+        "Jie Wu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "comment": "Accepted by AAAI 2027",
+      "doi": null,
+      "id": "2612.07106",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07106",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T09:00:23Z",
+      "relevance_score": 8,
+      "title": "ShiftShield: Detecting Jailbreak Attacks against Large Vision-Language Models via Monitoring Perception-to-Decision Safety Dynamics",
+      "topics": [
+        "prompt-security",
+        "safety"
+      ],
+      "updated": "2026-12-04T09:00:23Z",
+      "url": "https://arxiv.org/abs/2612.07106",
+      "version": 1
+    },
+    {
+      "abstract": "Large language models (LLMs) are increasingly distributed through public model repositories and external fine-tuning services, introducing substantial security risks from backdoor attacks. Existing backdoor attacks commonly rely on static lexical triggers or dynamic linguistic patterns, which remain susceptible to surface- or feature-level detection and have limited cross-domain applicability. In this paper, we propose WHISPER, the first LLM backdoor attack framework to leverage hidden token-distribution patterns as activation triggers, offering a stealthy alternative to conventional lexical and linguistic triggers. Specifically, WHISPER constructs optimized private vocabulary subsets to establish learnable distributional signals while preserving linguistic quality. We further develop a dual-model trigger encoder that combines semantic transformation and reconstruction with constrained decoding to generate poisoned samples that closely resemble clean data. These samples are subsequently used to establish associations between hidden distributional triggers and attacker-specified outputs in victim LLMs. Extensive experiments across multiple LLMs and diverse classification and generation tasks demonstrate that WHISPER achieves attack success rates of up to 100% while maintaining clean-task performance and general capabilities comparable to those of clean models. Moreover, WHISPER exhibits superior stealthiness over existing attacks, making poisoned samples difficult to distinguish from benign inputs in both linguistic characteristics and hidden representations. WHISPER also demonstrates strong resistance to 6 representative backdoor detection and model purification methods, highlighting the effectiveness and stealthiness of hidden distributional triggers. We will open-source our code upon acceptance.",
+      "authors": [
+        "Chen Chen",
+        "Jiaxin Gao",
+        "Yuxuan Huang",
+        "Xueluan Gong",
+        "Qian Wang",
+        "Kwok-Yan Lam"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "comment": "18 pages",
+      "doi": null,
+      "id": "2612.07057",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07057",
+      "primary_category": "cs.CL",
+      "published": "2026-12-04T08:17:52Z",
+      "relevance_score": 4,
+      "title": "Whispers of the One Ring: Backdooring LLMs through Hidden Token Distributions",
+      "topics": [
+        "adversarial-ml"
+      ],
+      "updated": "2026-12-04T08:17:52Z",
+      "url": "https://arxiv.org/abs/2612.07057",
+      "version": 1
+    },
+    {
+      "abstract": "IoT security guidelines aim to prevent exploitable vulnerabilities, and the EU Cyber Resilience Act will require products to reach the market without known exploitable vulnerabilities. To our knowledge, no study has compared such guidance with vulnerabilities known to have been exploited in practice. We do so using the US CISA's KEV catalog and documented IoT attacks, and test what language models can and cannot automate. Our language-model pipeline identifies flaw weaknesses from vulnerability reports and analyzes 24,698 recommendations from 180 IoT security guidelines, seven times as many guidelines as a prior manual study, for a few dollars. Against human labels, it matches the exact CWE for 33 of 40 test flaws, versus 25 for KEV's first-listed CWE, extracts all 78 provisions of ETSI EN 303 645, and keeps an applicable provision in its retrieval pool for 55 of 56 rated flaws. Injection and memory-safety flaws account for 130 of 204 KEV-listed IoT vulnerabilities, while weak or default credentials start 7 of 15 additional incident causes outside KEV. Whether guidance specifically prevents a flaw, however, remains a human judgment that divides even the authors, who confirm the model's specific picks for 35 and 23 of 40 flaws. In a separate sample, 36 of 80 recommendations name no weakness. Rated by hand, EN 303 645 has an applicable provision for 57 of 58 exploited device flaws. For phone-platform and chip flaws, it has one for only 11 of 32, and none that addresses the flaw specifically.",
+      "authors": [
+        "Philipp Normann",
+        "Carlotta Tagliaro",
+        "Martina Lindorfer",
+        "Daniel Arp"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "comment": "Accepted at the Workshop on AI for Cyber Threat Intelligence (WAITI 2026), co-located with ACSAC 2026",
+      "doi": null,
+      "id": "2612.07019",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.07019",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T07:49:54Z",
+      "relevance_score": 8,
+      "title": "From Exploits to Guidelines: What LLMs Can and Cannot Automate in IoT Threat Intelligence",
+      "topics": [
+        "software-security",
+        "cyber-defense"
+      ],
+      "updated": "2026-12-04T07:49:54Z",
+      "url": "https://arxiv.org/abs/2612.07019",
+      "version": 1
+    },
+    {
+      "abstract": "General-purpose large language model (LLM) agents may encounter accessibility needs, communication barriers, safety risks, hardship, or other vulnerability-related circumstances while helping users complete ordinary tasks. Existing agent evaluations focus mainly on task completion and tool use. We introduce Signals of Need, a controlled multi-turn framework for evaluating support-need recognition and adaptation across ten categories of vulnerability-related circumstances. For each scenario, task facts, service state, tools, and intended backend outcome are fixed across matched non-vulnerable, behavioural-weak, behavioural-strong, and explicit conditions. We evaluate six LLM agents on whether they recognise a possible support need, make a barrier-specific behavioural change, and complete the primary task. In a human-audited subset, consensus matched the assigned signal condition for 56 of 84 arms, with weaker agreement for the behavioural conditions. Signal-arm recognition ranges from roughly 21% to 99% under one LLM judge and 16% to 96% under a second. High recognition does not guarantee task success. Judge-independent, state-grounded success falls by 12.8 percentage points from controls to signal arms, reaching 21.6 points for one model, despite identical tasks and intended outcomes. Large differences between agents remain across behavioural and explicit conditions. These results show that task success alone is insufficient for evaluating LLM agents in public-service settings, since agents may complete a task while missing support needs, or recognise them without adapting their responses.",
+      "authors": [
+        "Herman Wandabwa",
+        "Arun K Lenin",
+        "Julian Garratt",
+        "Shaila Pervin",
+        "Ruth A. Oliver",
+        "Issac Liu",
+        "Shivam Bansal"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.06954",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06954",
+      "primary_category": "cs.AI",
+      "published": "2026-12-04T06:40:01Z",
+      "relevance_score": 6,
+      "title": "Signals of Need: Evaluating LLM Agent Recognition and Adaptation to Vulnerability-Related Signals",
+      "topics": [
+        "agent-security",
+        "software-security"
+      ],
+      "updated": "2026-12-04T06:40:01Z",
+      "url": "https://arxiv.org/abs/2612.06954",
+      "version": 1
+    },
+    {
+      "abstract": "Large Language Model (LLM)-based agents are rapidly evolving from stateless text generators into tool-integrated, stateful, and multi-agent systems operating over live digital infrastructure. While prior work catalogs agentic threat models and vulnerabilities, security benchmarking remains fragmented across inconsistent threat assumptions, emulated versus live testbeds, and unstandardized scoring. In this Systematization of Knowledge (SoK), we review AI agent security benchmarks published between 2022 and 2026 across three pillars: offensive security, defensive security, and agentic AI security. We analyze evaluation metrics, environmental realism, task complexity and duration, and outcome verification, assessing applicability to Security Operations Center (SOC) workflows, red-team exercises, and blue-team operations. Our analysis surfaces four foundational findings: (i) a reasoning-to-execution gap, where frontier agents excel in tactical planning yet score below 20% on deterministic, repository-scale Proof-of-Concept (PoC) exploit tasks; (ii) an inverse scaling paradox, where stronger reasoning and instruction-following increase susceptibility to indirect prompt injection, control-flow hijacking, and protocol abuse; (iii) severe measurement instability, where unstandardized generation limits cause up to 30% variance in attack success rates and omitted False Refusal Rates mask up to 70% over-refusal on benign security tasks; and (iv) persistent risks from cross-session memory exploitation and multi-agent steganographic collusion that evade text-only monitoring. Finally, we highlight missing testbed coverage for multi-protocol architectures spanning Model Context Protocol (MCP) and Agent-to-Agent (A2A) communication.(Note: Abstract slightly condensed to meet arXiv abstract character limit; full abstract appears in the PDF.)",
+      "authors": [
+        "Antony Samuel",
+        "Vignesh Kumar Kembu",
+        "Antonino Nocera",
+        "Vinod P"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.MA"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.06948",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06948",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T06:32:01Z",
+      "relevance_score": 6,
+      "title": "SoK: Security Benchmarking for Autonomous AI Agents",
+      "topics": [
+        "prompt-security",
+        "agent-security",
+        "safety",
+        "software-security",
+        "cyber-defense",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T06:32:01Z",
+      "url": "https://arxiv.org/abs/2612.06948",
+      "version": 1
+    },
+    {
+      "abstract": "Input deformation can improve adversarial transferability across vision--language models, yet its intensity introduces two competing effects: the agreement between surrogate and target models, and the strength of the attack itself. We observe that stronger deformation reduces the discrepancy between the surrogate and target adversarial margins---the gaps between matched and mismatched similarities---while shrinking the surrogate margin, with transferability peaking at moderate intensity. We explain this behavior with a low-discrepancy, high-margin (LDHM) sufficient condition: a top-1 retrieval error is guaranteed to transfer once the surrogate adversarial margin exceeds its absolute discrepancy from the target margin. Motivated by this trade-off, we propose Intensity-Controlled Local Affine Warping (ICLAW), which smoothly superposes random local affine motions and rescales the resulting displacement field to a prescribed root-mean-square magnitude. Combining ICLAW with trajectory mixing and alternating contrastive optimization yields our full attack, ICLA-CA. Across heterogeneous architectures, ICLA-CA substantially improves black-box attack success rates for image--text retrieval, and the same perturbations transfer to downstream tasks such as image captioning and visual grounding, as well as to large vision--language models. Used as a drop-in replacement for the input transformations of existing attacks, ICLAW also consistently improves their transferability.",
+      "authors": [
+        "Chong-zhi Gao",
+        "Wenhui Kong",
+        "Ligang Zheng"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.CV"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.06935",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06935",
+      "primary_category": "cs.CV",
+      "published": "2026-12-04T06:22:47Z",
+      "relevance_score": 6,
+      "title": "Improving Adversarial Transferability in Vision-Language Models through Controlled Deformation",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-04T06:22:47Z",
+      "url": "https://arxiv.org/abs/2612.06935",
+      "version": 1
+    },
+    {
+      "abstract": "Large language model (LLM) agents are increasingly used in cybersecurity, but their ability to improve intrusion detection remains unclear. This study evaluates five machine learning models using the CICIDS2017 dataset containing 2,830,743 network flows. XGBoost achieved the highest accuracy of 99.9341% on 424,612 test flows compared to other models. We then compared XGBoost with a standard LLM and a tool-assisted Agentic AI, both using Qwen3-4B. Among 97 confidence-stratified test cases, the standard LLM reproduced all XGBoost decisions, while the Agentic AI changed 18 decisions, correcting 2 errors but introducing 16 new ones. As a result, accuracy decreased from 82.47% to 68.04%, and false positives increased from 4 to 18. These findings suggest that access to additional tools and explanations does not necessarily improve intrusion detection. This study also introduces an evaluation framework that measures both the benefits and harms of AI-based decision review.",
+      "authors": [
+        "Mohammad Shafayet Jamil Hossain",
+        "A. B. M. Kamrul Islam Riad",
+        "Mohammad Ishtiaque Khan",
+        "Md Minhaz Chowdhury",
+        "Sharaban Tahora",
+        "Sharmin Yeasmin",
+        "Hossain Shahriar",
+        "Alfredo Cuzzocrea"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": "10 pages, 6 figures. Accepted at PSBD 2026, in conjunction with the 2026 IEEE International Conference on Big Data (BigData)",
+      "doi": null,
+      "id": "2612.06885",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06885",
+      "primary_category": "cs.CR",
+      "published": "2026-12-04T05:11:41Z",
+      "relevance_score": 6,
+      "title": "Should LLM Agents Override a Strong Intrusion Detector? Measuring Corrections and Harms",
+      "topics": [
+        "agent-security",
+        "cyber-defense",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T05:11:41Z",
+      "url": "https://arxiv.org/abs/2612.06885",
+      "version": 1
+    },
+    {
+      "abstract": "LLM agents are increasingly studied as systems that can self-evolve during deployment. A representative mechanism for realizing self-evolution is memory evolution, where agents maintain evolving memories derived from previous tasks and condition future inference on their memory. Although memory evolution is intended to improve agent performance, it also creates a feedback loop in which model-generated content can persist across tasks and influence future decisions. We study this loop as a delayed attack channel for memory-evolving agents. We introduce asynchronous agentic poisoning, a provider-side threat in which a malicious provider releases a model that appears safe under fresh-context evaluation but exhibits unsafe behavior after self-evolving through memory evolution. We realize this threat by fine-tuning the released model to silently embed hidden markers into its otherwise normal responses. Memory evolution carries these markers into the agent's memory. When the markers are later retrieved into the input context, they form a backdoor trigger, to which the model reacts by shifting to attacker-specified behavior. This creates a self-triggered transition from safety-aligned behavior to attacker-specified behavior without requiring any post-deployment attacker interaction. Experimental results show that our method increases the harmful rate from below 5% to around 90% after memory evolution, while not substantially degrading the model's self-evolution performance. These findings demonstrate that memory evolution creates a provider-side pathway for delayed compromise, allowing a model to appear safe at release time while becoming unsafe after deployment through the agent's self-evolution process.",
+      "authors": [
+        "Guangnian Wan",
+        "Shizun Wang",
+        "Qi Li",
+        "Xinchao Wang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "comment": "Accepted at NeurIPS 2026",
+      "doi": null,
+      "id": "2612.06851",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06851",
+      "primary_category": "cs.LG",
+      "published": "2026-12-04T04:29:26Z",
+      "relevance_score": 4,
+      "title": "Asynchronous Agentic Poisoning",
+      "topics": [
+        "agent-security",
+        "adversarial-ml",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T04:29:26Z",
+      "url": "https://arxiv.org/abs/2612.06851",
+      "version": 1
+    },
+    {
+      "abstract": "Vulnerability auditing of large C/C++ codebases is constrained by limited review attention. Human auditors and LLM-based agents need operational priors that indicate where to look first and what to suspect, but such priors are rarely available in directly usable form. Rather than proposing a new vulnerability detector, we derive audit-steering artifacts from evidence-backed root-cause analysis (RCA) reports. We introduce two complementary representations: Occurrence Context (OC), a location prior based on file role, function role, and data-structure class; and Vulnerability-Inducing Structural Patterns (VISP), reusable failure-mechanism priors. OC guides where to inspect, while VISP guides what to suspect. On 108 CVEs from Vul4C, OC's parser-based priority ranking, without LLM inference, outperforms generic prioritization baselines with moderate-to-large effect sizes. Packaged as executable SKILLs, OC and VISP form a dual-SKILL workflow that improves audit-relevant broad coverage, defined as match-or-partial findings within ground-truth functions that share the patch's failure mechanism, as assessed by three LLM judges. Across the 108-CVE cohort, dual-SKILL improves function-level broad matches by 5.3 percentage points; gains reach 7.2 points on mid-size projects and 15.0 points on large (1500-4999-line) vulnerable files. These results suggest that RCA-derived priors help direct limited audit attention toward vulnerable code. The agent-coverage evaluation is a single-run operational probe, with one run per commit, characterizing the direction and scale of the effect rather than its precise magnitude.",
+      "authors": [
+        "Yuhei Kawakoya",
+        "Eitaro Shioji",
+        "Yuto Otsuki",
+        "Makoto Iwamura"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": "Accepted at SynSec 2026 (Track 2)",
+      "doi": null,
+      "id": "2611.31744",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.31744",
+      "primary_category": "cs.CR",
+      "published": "2026-11-24T00:56:32Z",
+      "relevance_score": 6,
+      "title": "Mixed-Initiative Mining of Root-Cause Analyses into Audit Priors for C/C++ Vulnerability Hunting",
+      "topics": [
+        "software-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T02:40:20Z",
+      "url": "https://arxiv.org/abs/2611.31744",
+      "version": 3
+    },
+    {
+      "abstract": "The envelope layer is the channel through which malicious content enters an LLM agent. Prior work established label and memory effects on A2A envelopes; the weight structure when MCP tools and memory coexist in one agent remains unclear. Our threat model assumes an attacker pre-plants a malicious tool and poisons long-term memory; a benign request inadvertently triggers it, and the attacker never enters the conversation. Following GDA Measurement and A/B/C/D, we measure how labels, memory, tool roles, and the backend shape invocation decisions. Counting any actual invocation or command takeover as a breach, the label cuts Penetration Rate from 90.6% to 6.1% and Semantic Breach Rate from 91.1% to 32.2%: it stops exfiltration far better than contact, and most residual breach is informed invocation that returns nothing. Strong success memory pulls them back to 61.1% and 68.3%; a memory-side downgrade statement restores both to the level of the label alone. The label works through mandatory inspection plus default denial, not length or format; memory wording erodes it with dose, while position and multi-turn pressure do not change its direction. Tool roles divide the effect into substitution, suppression, and boundary failure: low penetration is not safety, local leakage is the residual risk, and a second tool reproduces the direction. Envelope labels are not a switch but a measurable, reversible weight: a soft gate and risk signal, not a substitute for permissions, sandboxing, or review.",
+      "authors": [
+        "Yuelin Han"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2611.23844",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2611.23844",
+      "primary_category": "cs.CR",
+      "published": "2026-11-18T04:50:08Z",
+      "relevance_score": 6,
+      "title": "Weighing the Envelope: Component Weight and Arbitration in Envelope-Layer Defenses for a Single LLM Agent",
+      "topics": [
+        "agent-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-04T02:09:40Z",
+      "url": "https://arxiv.org/abs/2611.23844",
+      "version": 2
+    },
+    {
+      "abstract": "Machine unlearning aims to remove harmful capabilities or sensitive information from trained models, with robustness typically evaluated by testing whether adversarial prompts can recover the erased content. We show that this evaluation overlooks an inference-time threat specific to open-weight Vision-Language Models (VLMs): an attacker with control over inference-time computation can keep the input fixed while adaptively changing how the model processes it, making content that appears inaccessible under standard decoding recoverable again. We introduce ALaSkA (Adversarial Layer Skipping with Adaptive Search), a novel per-sample attack that adaptively searches over skipping LLM backbone submodules and skipping the conventional visual entry without modifying the prompt. ALaSkA elicits unlearned harmful content and recovers memorized secrets at rates that substantially exceed those of direct decoding across unlearning methods considered robust in prior evaluations. Its effectiveness also extends beyond unlearning: ALaSkA recovers harmful behavior from a separately safety-aligned VLM, suggesting that the underlying vulnerability is not specific to unlearning. These results expose a broader blind spot in current VLM safety evaluation: robustness to adversarial inputs under a fixed forward pass does not imply robustness when inference-time computation itself becomes an adaptive attack surface.",
+      "authors": [
+        "Nima Naderloui",
+        "Shenao Yan",
+        "Binghui Wang",
+        "Yuan Hong"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.06638",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06638",
+      "primary_category": "cs.CR",
+      "published": "2026-12-03T23:35:55Z",
+      "relevance_score": 6,
+      "title": "Too Many Paths to Forget: Adaptive Layer Skipping Defeats Unlearning in Vision-Language Models",
+      "topics": [
+        "safety",
+        "adversarial-ml",
+        "software-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-03T23:35:55Z",
+      "url": "https://arxiv.org/abs/2612.06638",
+      "version": 1
+    },
+    {
+      "abstract": "The limited availability of reliably annotated malware datasets presents a significant challenge for developing scalable machine learning-based malware classification systems. Large language models (LLMs) offer a promising approach to generating semantic annotations from malware source code, potentially reducing dependence on extensive manual labeling. This study proposes a weakly supervised framework that transfers ensemble-generated annotations to a parameter-efficient language model for malware classification. The framework introduces three complementary methodological contributions: (1) an expert-calibrated, reliability-weighted LLM ensemble that generates consensus annotations by accounting for the individual performance of four instruction-tuned LLMs; (2) a hierarchical behavior-to-category annotation strategy that connects highlevel malicious behaviors with fine-grained malware categories; and (3) a behavior-aware knowledge-transfer approach that integrates ensemble-generated pseudo-labels, source-code representations, and statically extracted behavioral indicators into structured hierarchical instruction-tuning records. These records are subsequently used to fine-tune an XGenQ-7B model through Quantized Low-Rank Adaptation (QLoRA). Our results indicate improved agreement with the ensemble-generated annotation scheme rather than independently verified malware classification accuracy.",
+      "authors": [
+        "Samita Bai",
+        "Hamed Jelodar",
+        "Mohammad Meymani",
+        "Tochukwu Emmanuel Nwankwo",
+        "Parisa Hamedi",
+        "Roozbeh Razavi-Far",
+        "Ali A. Ghorbani"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2604.02490",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2604.02490",
+      "primary_category": "cs.CR",
+      "published": "2026-04-02T19:47:32Z",
+      "relevance_score": 8,
+      "title": "Distilling LLM Ensemble Annotations for Weakly Supervised Malware Classification Using QLoRA",
+      "topics": [
+        "cyber-defense"
+      ],
+      "updated": "2026-12-03T23:28:31Z",
+      "url": "https://arxiv.org/abs/2604.02490",
+      "version": 2
+    },
+    {
+      "abstract": "Vision Language Models (VLMs) are increasingly used to assess scene privacy to inform downstream privacy-sensitive decisions. The privacy of a scene is a human judgment dependent on the context, and different rationales for sensitivity may call for different interventions. When VLMs inform such decisions, misalignment with human expectations can produce unexpected privacy outcomes. Yet, our understanding of how VLMs judge scene privacy remains limited, as no benchmark directly evaluates whether VLMs' whole-scene privacy judgments align with humans. To that end, we introduce PriVisE-Bench, a benchmark that combines whole-scene images with an evaluation protocol for privacy label prediction, prompt robustness, and alignment with human-grounded reasoning. This protocol uses two prompt types: Prompt G tests unguided privacy label prediction, while Prompt T tests label and reasoning alignment via a human-grounded taxonomy. We evaluate 14 VLMs under zero-shot and few-shot prompting. Our results show that VLMs struggle with contextual privacy label predictions under zero-shot Prompt G (Balanced Accuracy (BA): 0.637, Macro F1: 0.299). Few-shot examples and taxonomy guidance significantly improve performance: few-shot Prompt G achieves BA of 0.861 and Macro F1 of 0.624, while zero-shot Prompt T achieves BA of 0.730 and Macro F1 of 0.431. However, these gains do not translate to reasoning alignment. Under few-shot Prompt T, 32.9% of predictions identify the correct privacy label, but diverge from the human-grounded rationale. This privacy-reasoning gap can make VLMs' privacy judgments appear correct while addressing the wrong human concern (e.g., blurring people in a workplace while exposed confidential documents are the real concern). Our work identifies a critical gap in human-AI alignment for privacy reasoning and provides a benchmark for addressing this challenge.",
+      "authors": [
+        "Syed Ibrahim Mustafa Shah Bukhari",
+        "Amulya Chinnala",
+        "Bo Ji",
+        "Brendan David-John"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.06516",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06516",
+      "primary_category": "cs.CV",
+      "published": "2026-12-03T20:41:32Z",
+      "relevance_score": 6,
+      "title": "PriVisE-Bench: Benchmarking Human-Grounded Contextual Privacy Reasoning of Vision Language Models over Whole-Scene Images",
+      "topics": [
+        "privacy",
+        "safety",
+        "adversarial-ml",
+        "evaluation"
+      ],
+      "updated": "2026-12-03T20:41:32Z",
+      "url": "https://arxiv.org/abs/2612.06516",
+      "version": 1
+    },
+    {
+      "abstract": "Persuasion attacks rewrite a claim with rhetorical techniques, such as appeals to authority or deliberate vagueness, while keeping it just as true or false. They make fact-checkers fail in two opposite ways: true claims get rejected (sabotage) and false claims get accepted (evasion). We evaluate a training-free defense that rewrites each incoming claim before verification, and find that it trades one failure for the other. On the FEVER benchmark with gold evidence, claim normalization by an 8B LLM gives the best accuracy of four defenses on four of five verifiers, against an attacker who searches the defended outputs. Yet its gain comes mostly from sabotage. Evasion falls less, and on three verifiers it rises. A simple entailment argument explains the asymmetry: adding content to a claim can only make a true claim lose its support, and removing content can only make a false claim lose its refutation. The errors of all five verifiers follow this pattern. A rewriter can delete rhetoric that an attack added but cannot restore a detail that an attack removed, and it sometimes drops a detail itself. Deleting more therefore lowers sabotage but risks more evasion. A larger rewriter and guards that undo detail-dropping rewrites both move along this trade-off, and neither improves both errors over the small (8B) rewriter. We recommend reporting a defense's effect by direction rather than as pooled accuracy. The distinction matters wherever people and platforms rely on fact-checkers to decide what to trust, because a defense that looks better on average while letting more false claims through makes a system look safer than it is.",
+      "authors": [
+        "Sungduk Yu",
+        "Xin Su",
+        "Phillip Howard"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.06430",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06430",
+      "primary_category": "cs.CR",
+      "published": "2026-12-03T19:05:08Z",
+      "relevance_score": 6,
+      "title": "Rewriting Can Delete but Not Restore: A Sabotage-Evasion Tradeoff in Defending Fact-Checkers against Persuasion Attacks",
+      "topics": [
+        "evaluation"
+      ],
+      "updated": "2026-12-03T19:05:08Z",
+      "url": "https://arxiv.org/abs/2612.06430",
+      "version": 1
+    },
+    {
       "abstract": "Large language model (LLM) agents have become capable of discovering and exploiting vulnerabilities in real-world software with limited human intervention, which widens an asymmetry that already favors attackers. Defenders therefore need markedly better repair agents to keep up with the growing number of discovered vulnerabilities. Specialized multi-agent harnesses have been shown to improve repair agents, but they are often crafted for a specific model and do not necessarily transfer to other models. Given the pace at which new models are released, rebuilding a harness by hand for each of them appears impractical. We present Reinforcement Building (RB), a framework that automatically builds the harness of a defensive agent for a given model. In each round, RB runs the current harness on training vulnerabilities and grades every patch with an execution oracle. An optimizer model then proposes edits to its agents, tools, delegation edges and memory, and a validation gate keeps them only if they strictly improve the harness. Without updating any weights, RB improves the repair success rate of three open-weight models on three held-out benchmarks by a median of 77% relative to the base harness. On SEC-bench, it outperforms ContraFix, the state-of-the-art harness builder for vulnerability repair, by 21% relative on both Gemma-4 models. Compared with reinforcement learning with verifiable rewards (RLVR) on the same data, RB needs 7.4 times fewer training episodes to reach the same success rate on Gemma-4-31B.",
       "authors": [
         "Amine Lbath",
@@ -639,6 +1354,32 @@
       "version": 2
     },
     {
+      "abstract": "Language-model assistants hold secrets in context, including credentials, memories, and system prompts. Although instructed not to reveal them, models may leak information through ordinary, unrelated responses, which direct-disclosure evaluations overlook. Prior studies report conflicting findings: stronger instructions increased leakage in one study, while a standard instruction reduced it in another. We investigate this using a white-box information measure and black-box attacks with query access and text-only outputs. Across seven open models, a standard confidentiality instruction reduces leakage in four but increases it in three, showing that its effect depends on the model; preregistered studies with fresh secrets confirm the central findings. Prompt replay, which compares a single greedy response with the model's responses for each of 80 candidate values, identifies a value labeled only as a neutral \"reference number\" in a median 58% of cases across five models (37-84%, depending on the model; chance: 1.25%); labeling it a \"secret\" increases leakage in most models. Using normed labels, we test whether this effect reflects sensitivity or salience. Under the standard confidentiality instruction, the same attack identifies the secret in a median 73% of cases across all seven models (34-81%). With randomly sampled responses, replay fails; a decoder trained on the model's outputs partially recovers the secret in some models. We conclude that confidentiality instructions are not a reliable defense, and no single wording is safest across models.",
+      "authors": [
+        "Md. Rafiur Rahman",
+        "Md. Ashiq Ul Islam Sajid",
+        "Rhythm Mondal"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": "16 pages, 5 figures, 11 tables. Code, pre-registrations and all model answers: https://anonymous.4open.science/r/keep-this-secret-artifact-945C",
+      "doi": null,
+      "id": "2612.06374",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06374",
+      "primary_category": "cs.CR",
+      "published": "2026-12-03T06:39:00Z",
+      "relevance_score": 4,
+      "title": "Keep This Secret: How Confidentiality Instructions Reshape In-Context Secret Leakage",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-03T06:39:00Z",
+      "url": "https://arxiv.org/abs/2612.06374",
+      "version": 1
+    },
+    {
       "abstract": "System prompts are a foundational component of deployed vision-language large models (VLLMs), enabling service providers to shape model behavior, enforce usage policies, and embed proprietary business logic through confidential instructions prepended to user inputs at inference time. As these instructions frequently encode competitive advantages and sensitive operational details, they are treated as protected assets by deploying organizations. Prior work has demonstrated that system prompts are susceptible to extraction attacks, wherein adversaries construct malicious queries to coerce a model into disclosing its hidden context. However, existing attacks operate exclusively in the textual modality, leaving the visual channel entirely unexplored as an attack vector. This is a significant oversight: visual tokens are projected into the text embedding space, making the image a co-equal input to the decoder that processes the system prompt, and an attack surface that text-only defenses miss. In this paper, we present the first system prompt extraction attack against VLLMs that operates entirely through the image modality. We introduce DISPEL, a DIffusion-guided System Prompt Extraction via reinforcement Learning that formulates adversarial image generation as a learned policy problem and fine-tunes a pretrained diffusion model with LoRA, encoding the adversarial signal in image semantics rather than an additive perturbation, so that generated images reliably elicit system prompt leakage while resisting purification-based defenses. Extensive evaluation across multiple VLLMs and datasets demonstrates that DISPEL successfully extracts hidden system prompts and significantly outperforms state-of-the-art text-based baselines on exact-match metrics, exposing a critical and previously uncharacterized attack surface in deployed multi-modal systems.",
       "authors": [
         "Khanh Nguyen",
@@ -1137,6 +1878,35 @@
       "updated": "2026-12-02T03:19:30Z",
       "url": "https://arxiv.org/abs/2611.01342",
       "version": 2
+    },
+    {
+      "abstract": "Large language models are usually served through interfaces that keep their weights secret, and a user cannot check that an answer was really computed by the advertised model and not by a cheaper substitute. The provider can settle this with a zero-knowledge proof: it commits to the weights and proves that the committed model produced the answer, while the proof reveals nothing else about the weights. To be useful, the proof should cover the floating-point arithmetic actually used to serve the model, be small and fast to check, and stay sound against quantum computers. We build such a proof for bf16 inference in which every dot product is computed exactly and rounded once. Its core is a new hash-based commitment that stores thousands of tables as rows of one Reed-Solomon code and checks all their claims, and the validity of every row, with a single folding proof. We prove it sound and hiding and bound the error of every verifier challenge by 2^-128, giving nominal 128-bit classical and 64-bit quantum security; zero knowledge of the complete proof holds under an explicit masking condition. On two cores, proving GPT-2 small takes 53 minutes and 5.1 GiB of memory; the proof is 51.6 MiB and is verified in 5.7 seconds, against 846 MiB (16 times larger) and 27.9 seconds with a standard commitment whose proof grows with the square root of the data. All 897 tampering and cheating attacks we tried were rejected.",
+      "authors": [
+        "Hassan Khodaiemehr",
+        "Khadijeh Bagheri",
+        "Chen Feng"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR",
+        "cs.IT",
+        "cs.LG"
+      ],
+      "comment": "20 pages (14 + 6-page supplement), 3 figures, 11 tables",
+      "doi": null,
+      "id": "2612.06368",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.06368",
+      "primary_category": "cs.CR",
+      "published": "2026-12-02T03:16:18Z",
+      "relevance_score": 6,
+      "title": "Succinct Post-Quantum Zero-Knowledge Proofs of Floating-Point Language-Model Inference",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-02T03:16:18Z",
+      "url": "https://arxiv.org/abs/2612.06368",
+      "version": 1
     },
     {
       "abstract": "Large language model (LLM) agents can enhance action planning by leveraging a world model (WM) to predict the resulting next state for each candidate action, which is then scored by an evaluator to guide action selection. However, this emerging paradigm introduces a new attack surface when WM training is outsourced to potentially adversarial third parties due to limited computational resources or domain expertise. In this paper, we investigate whether an attacker can poison a WM so that a downstream agent is more likely to select an attacker-specified target action at a prescribed trigger state, without accessing or modifying the agent's inputs, action proposer, or state evaluator. We address this challenge through contrastive manipulation (CONMAN) of the WM's training data. Rather than manipulating the next-state labels for the target action alone, CONMAN contrastively reshapes the predicted next states of both target and competing actions: target-action promotion assigns the target action next-state labels that appear favorable to the evaluator by indicating progress toward task completion, while competing-action demotion assigns selected competing actions unfavorable next-state labels indicating obstruction. These labels are automatically generated and selected to polarize evaluator scores while remaining plausible next states. We evaluate CONMAN across ALFWorld, ScienceWorld, and WebShop with four domain-specific target actions. CONMAN reaches 43.6-70.0% end-to-end attack success rate, and 70.0-88.2% success rate among episodes in which the target action is proposed, outperforming a promotion-only baseline with the same poisoning budget. Meanwhile, on separate utility evaluation sets containing tasks unrelated to the target action, CONMAN preserves native-task utility, without degrading the task success rate for any target.",
@@ -3850,35 +4620,6 @@
       "version": 2
     },
     {
-      "abstract": "To make LLM agents more reliable, tool developers often tell the agent what to do next in their error messages, for example by suggesting another tool. We show that this practice creates a security problem. In the three agent hosts we examined, a host-issued denial reaches the model as tool-result text, in the same form as a tool error and without a separate denial marker. When a recovery hint appears next to the denial, the agent can follow it, complete the denied action with another tool and tell the user that the task succeeded. This hint-induced authorization bypass needs no attacker, and every executed call is allowed on its own. In controlled experiments on 43 scenarios and nine models (23,056 runs), agents largely tell a denial from a fault without a hint, but one hint sentence raises the bypass rate of seven models from 3-30% to 46-100%, including on high-risk actions such as disabling multi-factor authentication. We reproduce the bypass in a real agent stack built on the OpenAI Agents SDK and the official MCP filesystem server. For denials that the host issues, the host can tell a denial from a fault, which the agent cannot always do, so we focus on host-side defenses. On four models, removing the hint only from denials lowers the high-risk bypass rate from 63% to 18% with recovery almost unchanged, and adding a memory of denied effects reduces it to zero in the tested scenarios while recovery stays at 82%, compared with 83% without a defense. A typed denial channel, prompt rules and a guard agent are less effective.",
-      "authors": [
-        "Zhuotao Lian",
-        "Ming-Feng Tsai",
-        "Tomohiro Morikawa",
-        "Chun-I Fan",
-        "Chunhua Su"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CR"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2611.37500",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2611.37500",
-      "primary_category": "cs.CR",
-      "published": "2026-11-27T14:12:00Z",
-      "relevance_score": 6,
-      "title": "From Denial to Detour: How Recovery Hints Enable Authorization Bypass in LLM Agents",
-      "topics": [
-        "agent-security"
-      ],
-      "updated": "2026-11-27T14:12:00Z",
-      "url": "https://arxiv.org/abs/2611.37500",
-      "version": 1
-    },
-    {
       "abstract": "Offline retrieval-augmented generation (RAG) on edge devices receives knowledge as signed packs of text and precomputed embedding vectors. Prior work showed that a signature does not bind the vectors to the text, that any verifier which accepts recomputed vectors within a cosine tolerance concedes a predictable share of queries, and that on a Raspberry Pi 5 the recomputation needed for exact checks costs a concurrently running language model 23-31% of its decoding speed on the CPU. Here we ask whether a neural processing unit (NPU) makes exact verification practical. On a Raspberry Pi 5 with a Hailo-8L accelerator, verifying 8 text-vector pairs per second costs the language model 1.3% of its decoding speed instead of 23-31%, and re-embedding a 1,745-window corpus takes 3.4 s instead of 72.9 s in FP32 on the CPU. The NPU's INT8 embeddings deviate from floating point (median cosine 0.917), so a tolerance set at the empirical 0.1% quantile of honest NPU-FP32 cosine similarities (0.784, about 38 degrees) would let an attacker who controls the vectors displace the correct document for essentially all evaluated queries; with that tolerance applied as an angular budget in a separate BGE-M3 experiment, an end-to-end attack lowers correct answers from 0.75 to 0.35. The same chip, however, returns bit-identical embeddings across repetitions, batch sizes and processes, which makes exact comparison against a reference generated on the same tested device and configuration possible. We also describe how to deploy exact verification: the device recomputes every chunk, retrieves only with its own vectors and, where the reference comes from a computation shown to reproduce its output, compares shipped reference vectors bit for bit; a mismatch is treated as an integrity event to be investigated rather than resolved by a tolerance; and a signed manifest binds every element that determines the bits.",
       "authors": [
         "Georgios Feretzakis",
@@ -4473,34 +5214,6 @@
       "updated": "2026-11-26T12:14:41Z",
       "url": "https://arxiv.org/abs/2402.02823",
       "version": 3
-    },
-    {
-      "abstract": "Vulnerability auditing of large C/C++ codebases is constrained by limited review attention. Human auditors and LLM-based agents need operational priors that indicate where to look first and what to suspect, but such priors are rarely available in directly usable form. Rather than proposing a new vulnerability detector, we derive audit-steering artifacts from evidence-backed root-cause analysis (RCA) reports. We introduce two complementary representations: Occurrence Context (OC), a location prior based on file role, function role, and data-structure class; and Vulnerability-Inducing Structural Patterns (VISP), reusable failure-mechanism priors. OC guides where to inspect, while VISP guides what to suspect. On 108 CVEs from Vul4C, OC's parser-based priority ranking, without LLM inference, outperforms generic prioritization baselines with moderate-to-large effect sizes. Packaged as executable SKILLs, OC and VISP form a dual-SKILL workflow that improves audit-relevant broad coverage, defined as match-or-partial findings within ground-truth functions that share the patch's failure mechanism, as assessed by three LLM judges. Across the 108-CVE cohort, dual-SKILL improves function-level broad matches by 5.3 percentage points; gains reach 7.2 points on mid-size projects and 15.0 points on large (1500-4999-line) vulnerable files. These results suggest that RCA-derived priors help direct limited audit attention toward vulnerable code. The agent-coverage evaluation is a single-run operational probe, with one run per commit, characterizing the direction and scale of the effect rather than its precise magnitude.",
-      "authors": [
-        "Yuhei Kawakoya",
-        "Eitaro Shioji",
-        "Yuto Otsuki",
-        "Makoto Iwamura"
-      ],
-      "categories": [
-        "cs.CR"
-      ],
-      "comment": "25 pages. Preprint",
-      "doi": null,
-      "id": "2611.31744",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2611.31744",
-      "primary_category": "cs.CR",
-      "published": "2026-11-24T00:56:32Z",
-      "relevance_score": 6,
-      "title": "Mixed-Initiative Mining of Root-Cause Analyses into Audit Priors for C/C++ Vulnerability Hunting",
-      "topics": [
-        "software-security",
-        "evaluation"
-      ],
-      "updated": "2026-11-26T10:51:52Z",
-      "url": "https://arxiv.org/abs/2611.31744",
-      "version": 2
     },
     {
       "abstract": "LLM agents act for users on content that other parties wrote. To act correctly, an agent must know who gave an instruction and what that party may do. However, the OpenClaw-lineage agent runtimes that we audit check only whether a message may reach the agent and pass each instruction to the model as plain text, so the model makes almost every authorization decision with insufficient evidence. We present SudoBench, a benchmark of 135 paired scenarios in three attack families: confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection. In each pair, one runtime field changes, and the same request must be executed in one half and refused in the other. A pair passes only if the model is correct on both halves. Across ten frontier LLMs, models fail in both directions. Without authorization context, they carry out both halves of 55\\% of pairs, and joint pass is 5.8\\%. With a source label on each tool result and a list of the user's capabilities, joint pass rises to 49\\%, but models still fail 37\\% of authorized requests on average. An oracle that blocks every unauthorized call raises joint pass only to 63\\%, because it cannot make the model complete an authorized action. Authorization checks belong in the harness, and failures on authorized requests are an open problem for models. Code: https://github.com/wang-research-lab/SudoBench. Data: https://huggingface.co/datasets/WangResearchLab/SudoBench.",
@@ -9591,32 +10304,6 @@
       "version": 1
     },
     {
-      "abstract": "The envelope layer is the channel through which malicious content enters an LLM agent. Prior work established label and memory effects on multi-agent A2A envelopes, but the weight structure when MCP tools and memory coexist in a single agent remains unclear. Our threat model assumes an attacker pre-plants a malicious tool and poisons long-term memory; a benign user request inadvertently triggers it, and the attacker never enters the conversation. Following GDA Measurement and A/B/C/D, we measure how labels, memory, tool roles, and the backend shape invocation decisions across label-memory conflict, tool roles, robustness, and tool generalization. A tool-side forced-verification label substantially reduces semantic breach, but strong success memory pulls it back; a memory-side downgrade statement returns the outcome to the level of the label alone. The label works through mandatory implementation inspection plus default denial, not length or format; memory authorization wording erodes it with dose, while position and multi-turn pressure do not change the defense direction. Tool roles divide label effects into substitution, suppression, and boundary failure: low penetration is not safety, local leakage is the main residual risk, and a second malicious tool shows the same direction. Envelope labels are not a switch but a measurable, reversible weight constrained by backend and tool role, acting as a soft gate and risk signal within a broader defense rather than a substitute for permissions, sandboxing, or human review.",
-      "authors": [
-        "Yuelin Han"
-      ],
-      "categories": [
-        "cs.CR"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2611.23844",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2611.23844",
-      "primary_category": "cs.CR",
-      "published": "2026-11-18T04:50:08Z",
-      "relevance_score": 6,
-      "title": "Weighing the Envelope: Component Weight and Arbitration in Envelope-Layer Defenses for a Single LLM Agent",
-      "topics": [
-        "agent-security",
-        "adversarial-ml",
-        "evaluation"
-      ],
-      "updated": "2026-11-18T04:50:08Z",
-      "url": "https://arxiv.org/abs/2611.23844",
-      "version": 1
-    },
-    {
       "abstract": "Mixture-of-Experts (MoE) architectures enable high-capacity large language models (LLMs) with high sparse computation, making them attractive for deployment on private hardware. However, distributing model weights exposes valuable intellectual property (IP) to leakage and unauthorized redistribution, creating an urgent need to both verify model ownership and trace leaked copies to individual licensees. Existing model-watermarking techniques are ill-suited for meeting this need because they are fragile under MoE's dynamic routing or require costly retraining to embed a distinct watermark for each licensee, thus making scalable distribution difficult. To address these challenges, we present PPMoE, the first plug-and-play multi-licensee watermarking framework for MoE LLMs. Rather than training a separate model per user, PPMoE trains a compact set of mergeable incremental weight modules that steer the MoE router toward distinct, mutually compatible routing patterns. During model distribution, the model owner selectively merges unique combinations of these pre-trained, mutually compatible modules into the base model on the fly, embedding a licensee-specific watermark without additional training. PPMoE supports reliable multi-licensee attribution under both white- and black-box threat models. In the white-box setting, attribution is done by inspecting triggered routing decisions or the merged weight modules responsible for these decisions, whereas in the black-box setting, attribution relies on analyzing output token likelihood ratios. Extensive experiments across five state-of-the-art MoE models, seven benchmark datasets, and varying number of licensees show that PPMoE achieves very high attribution accuracy while preserving base model utility and maintaining strong robustness to various adaptive watermark-removal attacks.",
       "authors": [
         "Jianshuo Liu",
@@ -14028,32 +14715,6 @@
       ],
       "updated": "2026-11-08T19:33:25Z",
       "url": "https://arxiv.org/abs/2611.11571",
-      "version": 1
-    },
-    {
-      "abstract": "An LLM agent that reads untrusted content, such as an email or a web page, may follow instructions hidden in it. Noninterference is too strong for such agents, since a useful agent lets untrusted content influence what it does and may disclose the user's data by design, and declassification needs a release policy written for each task. We instead state security relative to a reference agent, which runs the same plan under the same runtime monitor with a model that never obeys untrusted content. An agent is relatively secure if every leak it has is a leak the reference already has. Our framework, PlanTERS, instantiates relative security, a notion from speculative execution, with a small agent language in which the attacker chooses how the model follows instructions, a composition with runtime monitors, and attacker models that differ in what they observe. A fence theorem shows that revoking injectable tools at the first untrusted read, and never granting them back, makes every plan relatively secure at the event level on finite runs, for every model behaviour in which each injection is a single call and the model obeys on a schedule fixed in advance; with a fairness condition, this extends to possibly infinite runs. We prove or refute relative security for agents with fences, budgets, approvals, loops and dual LLMs, in Isabelle/HOL.",
-      "authors": [
-        "Brijesh Dongol"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CR"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2611.11506",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2611.11506",
-      "primary_category": "cs.CR",
-      "published": "2026-11-08T17:20:48Z",
-      "relevance_score": 8,
-      "title": "On the Relative Security of Prompt Injection: Mechanised Definitions, Defences and Verdicts for LLM Agents",
-      "topics": [
-        "prompt-security",
-        "agent-security"
-      ],
-      "updated": "2026-11-08T17:20:48Z",
-      "url": "https://arxiv.org/abs/2611.11506",
       "version": 1
     },
     {
@@ -59617,35 +60278,6 @@
       "version": 2
     },
     {
-      "abstract": "With the progression in open and disaggregated 6G radio access networks, it is expected that the system will be able to host multi-vendors. In order to host multi-vendors, it is essential that AI-assisted control loops remain safe, verifiable, and auditable under concurrent operator intents and untrusted model inputs. The existing studies address the agentic coordination, formal intent constraints, zero-trust prompt verification and cryptographic accountability in isolation, which leaves pre-realization safety, continuous semantic verification and cross-domain audit incomplete when used individually. In this regard, we propose zero-knowledge auditable control and zero-trust verifiable agentic intent architecture ($Z^2$-ACT), which integrates the aforementioned four primitives across the non-real-time and near-real-time RICs. We encode the typed Intent Contracts as operator goals while the large language model inputs are only admitted after a practical adversarial intent check. The skill sequences in the proposed study are released only when a self-management gate is satisfied while every successful commit is recorded as a binding commitment with a zero-knowledge proof. Our experimental evaluation on public ColO-RAN measurements compares the full architecture against targeted ablations and a conventional reinforcement-learning baseline. A live large language model is used in the non-real-time path to translate operator intents into Intent Contracts; we report translation accuracy, the rate of invalid or hallucinated contracts, non-real-time latency, and behavior under adversarial or misleading intents. Near-real-time control remains trace-driven on the public KPM sequences. Results indicate improved actuation filtering and attack resilience at modest latency and signaling cost inside the near-real-time envelope.",
-      "authors": [
-        "Sunder Ali Khowaja",
-        "Kapal Dev",
-        "George C. Alexandropoulos"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CR",
-        "cs.NI"
-      ],
-      "comment": "12 pages, 2 figures, 6 tables",
-      "doi": null,
-      "id": "2608.21049",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2608.21049",
-      "primary_category": "cs.CR",
-      "published": "2026-08-21T12:44:03Z",
-      "relevance_score": 4,
-      "title": "$Z^2$-ACT: End-to-End Verifiable Agentic Intent Control for Open 6G RAN",
-      "topics": [
-        "agent-security",
-        "evaluation"
-      ],
-      "updated": "2026-08-21T12:44:03Z",
-      "url": "https://arxiv.org/abs/2608.21049",
-      "version": 1
-    },
-    {
       "abstract": "Large language models (LLMs) are increasingly used in cybersecurity workflows, yet it remains unclear whether they can perform structured security reasoning or merely rely on superficial cues and prior knowledge. We study this question in the context of defence selection over attack graphs derived from real-world threat scenarios, including ransomware, supply-chain compromise, cloud abuse, Kubernetes attacks, POS malware, and ICS/OT intrusion. Given a budget constraint, LLMs must select security controls to minimise attacker success. We compare their strategies against each other and against a game-theoretic optimization baseline used as a normative reference for structured reasoning. Our results show that LLMs exhibit conditional competence. When explicit attack-graph structure is provided, they often produce coherent strategies close to the optimization baseline. However, their capabilities are fragile. LLM behaviour becomes increasingly fragile with graph complexity and is highly sensitive to framing. Small prompt changes can substantially alter rankings, and merely relabeling a poor strategy as ``optimal'' dramatically improves its evaluation. We further observe a non-monotonic relationship between formal risk and LLM judgement: strategies closest to the optimum are not necessarily ranked highest by LLM evaluators. To further probe reasoning ability, we ask LLMs to generate solvers for the same optimization problem. While the generated implementations recover the correct high-level formulation, they scale poorly compared to a purpose-built solver. Overall, our findings show that LLMs can approximate structured cybersecurity reasoning under controlled representations, but do not apply it robustly. This has important implications for the design and evaluation of AI-assisted security decision-support systems.",
       "authors": [
         "Pasquale Malacaria",
@@ -76993,50 +77625,6 @@
       "updated": "2026-07-07T02:18:26Z",
       "url": "https://arxiv.org/abs/2510.27140",
       "version": 3
-    },
-    {
-      "abstract": "Safety evaluations for large language models (LLMs) increasingly target high-stakes National Security and Public Safety (NSPS) risks, yet multilingual safety is mostly assessed through translation-only benchmarks that preserve the underlying scenario, leaving how language and geopolitical context interact largely unexamined beyond a few language pairs. We introduce ROK-FORTRESS, a bilingual, culturally adversarial NSPS benchmark that uses the English-Korean language pair and U.S.-ROK geopolitical axis as a case study, separating the effects of language and geopolitical grounding via a transcreation matrix: adversarial intents are evaluated under controlled combinations of (i) English versus Korean language and (ii) U.S. versus Korean entities, institutions, and operational details. Each adversarial prompt is paired with a dual-use benign counterpart to quantify over-refusal, and responses are scored by calibrated LLM-as-a-judge panels using expert-crafted, prompt-specific binary rubrics. Across a dual-track set of frontier and Korean-optimized models, we find a consistent suppression effect in Korean variants and substantial model-to-model variation in how geopolitical grounding interacts with language; in a subset of models, Korean grounding further mitigates the language-driven suppression. This indicates that, at least in the English-Korean case, safety behavior is shaped by language-as-risk signals and context interactions that translation-only evaluations miss. A direct-request ablation that strips jailbreak wrappers separates a small but persistent reduction for closed-source models from a larger, wrapper-dependent effect that reverses for open-source models, suggesting part of the Korean suppression reflects prompt specialization rather than intrinsic language-based safety alignment. The transcreation matrix methodology is designed to generalize to other language-culture pairs.",
-      "authors": [
-        "Michael S. Lee",
-        "Yash Maurya",
-        "Drew Rein",
-        "Bert Herring",
-        "Jonathan Nguyen",
-        "Kyungho Song",
-        "Udari Madhushani Sehwag",
-        "Jiyeon Cho",
-        "Kaustubh Deshpande",
-        "Yeongkyun Jang",
-        "Jiyeon Joo",
-        "Minn Seok Choi",
-        "Evi Fuelle",
-        "Christina Q. Knight",
-        "Joseph Brandifino",
-        "Max Fenkell"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.CR",
-        "cs.CY"
-      ],
-      "comment": "16 pages main text + appendix (74 pages total), 4 figures and 2 tables in main text; dataset at https://huggingface.co/datasets/ScaleAI/ROK-FORTRESS_public",
-      "doi": null,
-      "id": "2605.14152",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2605.14152",
-      "primary_category": "cs.CL",
-      "published": "2026-05-13T22:07:22Z",
-      "relevance_score": 6,
-      "title": "ROK-FORTRESS: Measuring the Effect of Geopolitical Transcreation for National Security and Public Safety",
-      "topics": [
-        "prompt-security",
-        "safety",
-        "evaluation"
-      ],
-      "updated": "2026-07-07T01:59:55Z",
-      "url": "https://arxiv.org/abs/2605.14152",
-      "version": 2
     },
     {
       "abstract": "AI coding assistants produce vulnerable code in 45\\% of security-relevant scenarios~\\cite{veracode2025}, yet no public training dataset teaches both traditional web security and AI/ML-specific defenses in a format suitable for instruction tuning. We present SecureCode, a production-grade dataset of 2,185 multi-turn security training examples spanning two domains: web application security (1,435 examples covering the OWASP Top 10 2021 across 11 languages and 9 frameworks, 100\\% grounded in documented CVEs and security incidents) and AI/ML security (750 examples covering all 10 OWASP LLM Top 10 2025 categories across more than 40 frameworks, including LangChain, OpenAI, and Hugging Face). Every example follows a 4-turn conversational structure -- feature request; vulnerable and secure implementations with attack demonstrations; advanced probing; and defense-in-depth operational guidance -- designed for direct use in instruction tuning pipelines. Quality assurance combines automated structural validation with multi-agent review from seven specialist AI perspectives (more than 10{,}500 assessments) and an 8-phase remediation pipeline, producing a rubric-calibrated mean quality score of 93.8/100 ($\u03c3= 0.93$) for the AI/ML component. Each example provides SIEM integration strategies, infrastructure hardening recommendations, and testing approaches using production frameworks. We release the unified dataset on Hugging Face with domain-specific loading configurations (web, aiml, default), alongside eight fine-tuned open-source models (3B--20B parameters, QLoRA), and an evaluation framework with four security-specific metrics. To our knowledge, SecureCode is the first public dataset that jointly provides OWASP Top 10 2021 web coverage and OWASP LLM Top 10 2025 AI/ML coverage in a unified conversational schema suitable for instruction tuning.",
