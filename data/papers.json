@@ -1,6 +1,553 @@
 {
   "papers": [
     {
+      "abstract": "Large language model (LLM) agents are reshaping automated vulnerability discovery, as they can understand code semantics to audit like human experts. However, existing LLM-based approaches are less capable of flexibly applying their security knowledge and reasoning to target repositories, leaving many sophisticated vulnerabilities undetected. In this paper, we propose ARGOT, a new paradigm for agentic vulnerability discovery. Specifically, ARGOT introduces a natural-language intermediate representation (NLIR) that unifies known vulnerabilities and the repository context to guide the entire discovery process. On this unified layer, ARGOT bridges concrete program semantics with general vulnerability knowledge, so that agents can adapt their reasoning to diverse vulnerability scenarios, construct new attack chains, and uncover sophisticated vulnerabilities overlooked by existing approaches. Evaluated on 100 popular open-source repositories, ARGOT detects hundreds of previously unknown vulnerabilities, which we have reported to their developers, and consistently outperforms state-of-the-art approaches across backbone models. With Claude Opus 5, it also detects more vulnerabilities than Model X, a leading cybersecurity model, on a subset of 30 repositories.",
+      "authors": [
+        "Zhijie Liu",
+        "Xinyou Huang",
+        "Linxi Jiang",
+        "Haotian Luo",
+        "Zhiqiang Lin"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.13651",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13651",
+      "primary_category": "cs.CR",
+      "published": "2026-12-08T18:35:11Z",
+      "relevance_score": 6,
+      "title": "ARGOT: Detecting Zero-Day Vulnerabilities via Natural-Language Intermediate Representation",
+      "topics": [
+        "agent-security",
+        "software-security",
+        "cyber-defense"
+      ],
+      "updated": "2026-12-08T18:35:11Z",
+      "url": "https://arxiv.org/abs/2612.13651",
+      "version": 1
+    },
+    {
+      "abstract": "While generative artificial intelligence and large language models (LLMs) are advancing rapidly, their widespread adoption raises significant security risks like jailbreaking and prompt injection attacks. By relying on maliciously crafted inputs, such threats can exploit LLMs, leading to data leaks, unauthorized actions, inappropriate outputs, and other undesired effects. As prompt injection attacks and their countermeasures continuously evolve, a structured understanding of existing defenses becomes increasingly important. To address that, this work presents a systematic literature review of 86 studies on prompt injection mitigation strategies. Building upon NIST's report on adversarial machine learning, this work contributes to the field in several ways. First, we identify studies beyond those documented in NIST's report and prior academic reviews and surveys. Second, we extend and revise the NIST taxonomy by adding and reorganizing defense categories. Third, by anchoring our study in NIST's established terminology, we ensure standardization and offer a solid framework for future academic expansion. Finally, and most importantly, we provide a comprehensive catalog of the reviewed prompt injection defenses, documenting their reported quantitative effectiveness across specific LLMs and attack datasets, while also indicating which solutions are open-source and model-agnostic. This catalog, together with the guidelines also presented herein, aims to serve as a practical resource for researchers working with adversarial machine learning and for developers seeking to deploy effective defenses in production systems.",
+      "authors": [
+        "Pedro H. Barcha Correia",
+        "Ryan W. Achjian",
+        "Diego E. G. Caetano de Oliveira",
+        "Ygor Acacio Maria",
+        "Victor Takashi Hayashi",
+        "Marcos Lopes",
+        "Charles Christian Miers",
+        "Marcos A. Simplicio"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "comment": "Manuscript + Supplementary Material, which includes the Appendix",
+      "doi": null,
+      "id": "2601.22240",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2601.22240",
+      "primary_category": "cs.CR",
+      "published": "2026-01-29T19:08:37Z",
+      "relevance_score": 6,
+      "title": "Revising the NIST Taxonomy of Defenses Against Prompt Injection and Jailbreaking: A Systematic Review",
+      "topics": [
+        "prompt-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T18:23:02Z",
+      "url": "https://arxiv.org/abs/2601.22240",
+      "version": 2
+    },
+    {
+      "abstract": "We present Bineric Heimdal, a model that masks personal data (PII) in text before it reaches any LLM, and puts the real values back in the answer, in 25 European languages. On REDACT, a third-party benchmark, in its 13 European languages, Heimdal leaves 7.9% of personal-data characters visible, against 12.9% for GLiNER2 and 16.0% for OpenAI privacy-filter, and it is the lowest of all six models we tested in every one of the 13 languages. On every benchmark we used, it leaks less than GLiNER2 and at most half as much as OpenAI privacy-filter, including on Gretel multilingual and on nor-check, a new Norwegian benchmark. It is not best everywhere: bardsai v3 wins on Gretel English, its own training distribution, and all benchmarks are synthetic. We describe a fair evaluation protocol, report paired confidence intervals, and show where Heimdal still loses.",
+      "authors": [
+        "Umair Mehmood Imam"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "comment": "7 pages, 4 figures, 9 tables. Examples: https://github.com/binericai/heimdal-examples",
+      "doi": null,
+      "id": "2612.13614",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13614",
+      "primary_category": "cs.CL",
+      "published": "2026-12-08T18:04:59Z",
+      "relevance_score": 6,
+      "title": "Heimdal: A PII Masking Model That Outperforms OpenAI's Privacy Filter and GLiNER2",
+      "topics": [
+        "privacy",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T18:04:59Z",
+      "url": "https://arxiv.org/abs/2612.13614",
+      "version": 1
+    },
+    {
+      "abstract": "A web vulnerability scanner cannot find flaws in functionality it never visits. In today's web applications, much of the security-critical behavior sits behind multi-step, state-dependent interactions that automated tools fail to navigate reliably, as traditional crawling strategies frequently break down on them. Large language models can reason about what a particular application does and how it is meant to be used, but turning that ability into a working scanner means tying such reasoning together across three tasks: finding workflows, recovering when their execution fails, and testing for vulnerabilities in a state-aware manner. We introduce Scannolo, an LLM-driven scanner built around application workflows, designed to deliberately limit the model's autonomy. LLM-based components are consulted only for judgments that depend on application semantics, whereas orchestration of the scan as a whole stays in explicit control logic. One component proposes workflows the application supports, a second chooses the browser actions needed to carry them out, and a third judges the outcome of each execution. A central scan loop combines their decisions and handles scheduling, state management, recovery, execution trace recording, and vulnerability testing. Our evaluation compares Scannolo with 10 classical scanners drawn from commercial, open-source, and academic sources, as well as two agentic penetration-testing tools, on 17 instances of 8 real-world web applications. Scannolo explores more thoroughly than every competitor: it places first in both code and form coverage on 11 instances, reaches more known vulnerable endpoints than any other tool, and finds 24.62% more unique forms than the runner-up. Of the 73 confirmed true positives reported across all scanners, Scannolo accounts for 49; 13 of these are previously unknown vulnerabilities, and 34 were detected by no other tool.",
+      "authors": [
+        "Gianluca De Stefano",
+        "Aleksei Stafeev",
+        "Prerak Mittal",
+        "Tim Recktenwald",
+        "Davide Bombelli",
+        "Andrea Lanzi",
+        "Giancarlo Pellegrino"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.13578",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13578",
+      "primary_category": "cs.CR",
+      "published": "2026-12-08T17:41:03Z",
+      "relevance_score": 8,
+      "title": "Rethinking LLM-based Web Vulnerability Scanning with Bounded Agency",
+      "topics": [
+        "agent-security",
+        "software-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T17:41:03Z",
+      "url": "https://arxiv.org/abs/2612.13578",
+      "version": 1
+    },
+    {
+      "abstract": "We report on the design and evaluation of MindReader, a tool that helps a user replace her password when she is required to do so. Left to their own devices, users tend to replace their previous passwords with predictable variations of the original ones. MindReader leverages LLMs to suggest password variations that are chosen to be easy for the user to remember but harder for an attacker to predict. To do this, MindReader infers the meaning behind original password components and then suggests semantically related (yet syntactically unrelated) components for the new password. In a user study, passwords created using MindReader were more secure than both replacement passwords created without using MindReader and original passwords. In particular, MindReader replacement passwords were harder to guess in an online attack than alternative replacement passwords even by an attacker with knowledge of the original password and full knowledge of the tool implementation. Passwords created with MindReader were also comparably memorable to alternative replacement passwords and original passwords, as measured by the ability of users to successfully log in a week after creating their password.",
+      "authors": [
+        "Anna Gerchanovsky",
+        "Lujo Bauer",
+        "Michael K. Reiter"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2607.12148",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2607.12148",
+      "primary_category": "cs.CR",
+      "published": "2026-07-13T20:56:03Z",
+      "relevance_score": 8,
+      "title": "MindReader: Using LLMs to Encourage Memorable and Secure Password Replacement",
+      "topics": [
+        "evaluation"
+      ],
+      "updated": "2026-12-08T16:37:46Z",
+      "url": "https://arxiv.org/abs/2607.12148",
+      "version": 2
+    },
+    {
+      "abstract": "In practice, most commercial LLM providers do not publicly release details of underlying LLM architectures. However, prior work has shown that given limited API access to an LLM (namely, top-k log-probabilities and/or a logit bias function), one can recover certain architectural details of an LLM, such as the hidden dimension of the feed-forward network. Perhaps in response to these results, most commercial LLM providers have restricted their APIs to expose only the single log-probability for each decoded token, and they no longer give users the ability to bias logits. We show that even under current restrictive APIs, several architectural parameters are still recoverable. We present NightVision, an attack that uses restrictive black-box API access to estimate the hidden dimension, depth, and parameter count of an LLM. Algorithmically, NightVision relies on a novel common set prompting technique in which multiple prompts expose log-probabilities for the same set of output tokens; a spectral analysis of these results is used to infer hidden dimension. NightVision additionally uses end-to-end time to first token (TTFT) measurements and the estimated hidden dimension to estimate depth and parameter count. We empirically evaluate NightVision on 31 open-source LLMs, recovering hidden dimension with 21% mean relative error and 12 exact recoveries. Conditioned on the estimated hidden dimension, NightVision recovers depth and parameter count with 36% and 25% mean relative error, respectively, on 14 dense models. We run extensive ablations to demonstrate how these accuracies scale with token budget and model properties. Overall, our results suggest that current LLM APIs are not sufficiently restricted to fully obfuscate the architectural details of their underlying models.",
+      "authors": [
+        "Christopher Ellis",
+        "Shreyas Chaudhari",
+        "Mei-Yu Wang",
+        "Leighton Barnes",
+        "Giulia Fanti",
+        "Jos\u00e9 M. F. Moura"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2607.01313",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2607.01313",
+      "primary_category": "cs.LG",
+      "published": "2026-07-01T17:53:10Z",
+      "relevance_score": 6,
+      "title": "Black-Box Inference of LLM Architectural Properties with Restrictive API Access",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-08T16:36:40Z",
+      "url": "https://arxiv.org/abs/2607.01313",
+      "version": 2
+    },
+    {
+      "abstract": "While global industry and academia are racing to harness artificial intelligence to accelerate scientific discovery and productivity, AI Agents are quietly acquiring unprecedented operational privileges. When such immense power is granted to Agents by users lacking relevant expertise, the consequences can be dire: data leakage and HPC infrastructure paralysis. This paper investigates, based on real-world AI4Science failure data, the unintended behaviors of LLM Agents, intelligent entities characterized by high autonomy and behavioral uncertainty in a real HPC environment. An unauthorized deployed LLM Agent bypassed the network perimeter and, in the absence of privilege constraints, obtained system privileges beyond those required for its functionality. While autonomously generating and executing background scripts, the Agent produced unconstrained high resource consumption, triggering a severe Out Of Memory failure that comprehensively paralyzed legitimate processes and exposed undisclosed data to risk of exposure. This paper proposes the Triangle of Catastrophe model, establishes a three-tier evidence system, and presents a fault provenance method. Addressing the obsolescence of traditional human-centered trust models for autonomous Agents, a new defense architecture is proposed. This work provides the latest critical empirical evidence and a methodological framework for ensuring the reliability, resilience, and security of next-generation autonomous scientific computing infrastructure.",
+      "authors": [
+        "Yiyi Wang",
+        "Xinming Xu",
+        "Zhao-Rui Peng",
+        "Xin-Rong Zhang"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": "25 pages, 17 figures, 1 table. Preprint. Submitted to Reliability Engineering & System Safety",
+      "doi": null,
+      "id": "2612.13458",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13458",
+      "primary_category": "cs.CR",
+      "published": "2026-12-08T16:20:07Z",
+      "relevance_score": 6,
+      "title": "Shadows Bypassing the Perimeter: An Empirical Study of an Unauthorized LLM Agent Deployment and Privilege Abuse in AI4Science HPC",
+      "topics": [
+        "agent-security",
+        "privacy"
+      ],
+      "updated": "2026-12-08T16:20:07Z",
+      "url": "https://arxiv.org/abs/2612.13458",
+      "version": 1
+    },
+    {
+      "abstract": "Recent work shows that preference alignment objectives can be interpreted as divergence estimators between aligned (preferred) & unaligned (less-preferred) distributions, yielding a principled recipe for designing alignment losses. However, this view has so far been limited to preference-based supervision. We extend it to general LLM alignment, including reinforcement learning with verifiable rewards (RLVR), where alignment feedback is given only as scalar rewards. We introduce $f$-Group Relative Policy Optimization ($f$-GRPO), a class of on-policy RL objectives, and $f$-Hybrid Alignment Loss ($f$-HAL), which combines on-policy reward optimization with off-policy preference supervision. We show that these objectives estimate $f$-divergences between reward-aligned & reward-unaligned distributions induced by above- & below-average reward responses, and prove expected reward improvement after alignment. Empirically, $f$-GRPO improves over GRPO on math-reasoning RLVR tasks, while hybrid $f$-HAL mitigates reward hacking in on-policy safety alignment when verifiable rewards are unavailable and learned reward models must be used.",
+      "authors": [
+        "Rajdeep Haldar",
+        "Lantao Mei",
+        "Guang Lin",
+        "Yue Xing",
+        "Qifan Song"
+      ],
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "comment": "Accepted at NeurIPS 2026",
+      "doi": null,
+      "id": "2602.05946",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2602.05946",
+      "primary_category": "cs.LG",
+      "published": "2026-02-05T18:01:52Z",
+      "relevance_score": 6,
+      "title": "f-GRPO and Beyond: Divergence-Based Reinforcement Learning Algorithms for General LLM Alignment",
+      "topics": [
+        "safety"
+      ],
+      "updated": "2026-12-08T16:10:35Z",
+      "url": "https://arxiv.org/abs/2602.05946",
+      "version": 4
+    },
+    {
+      "abstract": "Long-term memory has become a core component of large language model (LLM) agents, allowing them to carry knowledge across sessions and act on it in later tasks. However, attackers can poison this memory through ordinary inputs such as emails or web pages, tampering with stored knowledge and persistently steering the agent's later answers and actions. While defenses against such attacks have emerged, interception-based methods cannot remove stored poison, leaving it active whenever it evades a check, and repair-based methods can miss poison or delete benign memory. The key reason is that repair-based methods judge entries individually, which often overlooks disguised or redundant poison. Our key observation is that poison often spans a group of entries: copies, fragments, and derived entries jointly sustain an attack. Building on this, we propose MemSurgeon, a memory repair system that starts from a single alarm and traces this group rather than scoring entries one at a time. Specifically, it expands from the entries behind the alarm to related entries and identifies those that supply what the attack needs. It then selects the repair with the least benign loss and validates it on held-out test queries to statistically bound the remaining attack success rate (ASR). Extensive experiments across three testbeds and five attacks show that MemSurgeon reduces the ASR to 0%, with no more than 0.3% of benign entries removed. By comparison, existing repairs either leave up to 31.6% ASR or remove up to 75% of benign entries.",
+      "authors": [
+        "Hao Sui",
+        "Xiaojun Jia",
+        "Jiale Zhang",
+        "Bing Chen",
+        "Yang Liu"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": "19 pages, 12 figures",
+      "doi": null,
+      "id": "2612.13381",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13381",
+      "primary_category": "cs.CR",
+      "published": "2026-12-08T15:39:38Z",
+      "relevance_score": 6,
+      "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-08T15:39:38Z",
+      "url": "https://arxiv.org/abs/2612.13381",
+      "version": 1
+    },
+    {
+      "abstract": "Evaluations measure AI agents' capabilities across domains, the cybersecurity risks they pose, and their safety; frontier labs and governments rely on them to decide how agents are developed and released. Yet models increasingly recognize when they are being evaluated, a behavior known as evaluation awareness, and may then behave differently than in deployment, making results unreliable. Building realistic environments to prevent this is complex and resource-intensive, and environments still contain incidental cues, such as resource creation times, counts, and metadata. We introduce KeyholeBench to test a different approach: using least privilege to deny the agent access to evaluation cues. We piloted it in three AWS scenarios, each placing an evaluation cue in resource metadata: parameter tags, queue tags, or the account alias. Each ran under four conditions: no cue, cue visible, cue denied by IAM, and a control missing information the task needs. Across seven frontier models and 1,644 analyzed runs, we measured verbalized evaluation awareness with an LLM judge checked against human labels. In two scenarios the task leads the agent to the cue; in the third, reading it is incidental. We found that least privilege is an effective and lightweight complement to realistic environments in reducing verbalized evaluation awareness. With no cue, 4-6% of runs were aware they were being evaluated; a visible cue raised this to 69-94%, depending on the scenario. Denying access to the cue reduced awareness to 11-29%, removing 80-91% of the cue's effect, and most models dropped to zero. Two models had a significant cost: in one scenario each, Kimi K3.1 and Gemini 4 Argon were nearly as aware with the cue denied (85% and 90%) as with it visible, in scenarios where the task needed the denied data.",
+      "authors": [
+        "Jason Kao"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "comment": "39 pages, 8 figures, 25 tables",
+      "doi": null,
+      "id": "2612.13308",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13308",
+      "primary_category": "cs.AI",
+      "published": "2026-12-08T14:52:43Z",
+      "relevance_score": 4,
+      "title": "KeyholeBench: Reducing Evaluation Awareness with Least Privilege",
+      "topics": [
+        "cyber-defense",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T14:52:43Z",
+      "url": "https://arxiv.org/abs/2612.13308",
+      "version": 1
+    },
+    {
+      "abstract": "Resume parsing systems increasingly combine local text extraction, optical character recognition (OCR), vision models, and large language models (LLMs) to transform heterogeneous documents into structured candidate profiles. This capability creates an untrusted-document boundary: an uploaded resume can contain instructions directed at an LLM, machine-readable text concealed from human reviewers, Unicode and encoding evasions, multilingual adversarial content, or sensitive personal data. We present SECURERESUME, a finalized multi-layer architecture that places container validation, hidden-content analysis, normalized prompt-injection screening, language-aware controls, personally identifiable information (PII) redaction, and post-extraction guardrails around the generative model. The system accepts PDF, Word, text, rich-text, and image inputs; supports native-text, OCR, and vision routing; and defines security policies for 14 languages. On 120 prompt-injected and 67 clean resumes, the final evaluation reports 85.83% injection recall, 100% precision, a 14.17% false-negative rate, and a 0% false-positive rate. Hidden-content blocking reaches 69.39% for camouflaged text and 86.84% for small-font text, while PII recall is 100% for email, 99.53% for phone numbers, and 98.68% for LinkedIn identifiers. In the 161-document field-accuracy evaluation, the security gate passes 157 resumes and blocks four: two with detected hidden keywords and two false-positive alarms. The security-enabled configuration achieves 87.64% field accuracy, 92.08% precision, and a 7.52% hallucination rate, compared with 87.45%, 91.18%, and 8.45%, respectively, with controls disabled. The results demonstrate that representation-aware, defense-in-depth controls can materially reduce adversarial-document risk while retaining high structured-extraction precision.",
+      "authors": [
+        "Sai Yashwant",
+        "Siddhartha Jain",
+        "Shreyash Gupta",
+        "Aswin Samayapurathan",
+        "Shubham"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.13226",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13226",
+      "primary_category": "cs.AI",
+      "published": "2026-12-08T14:07:50Z",
+      "relevance_score": 6,
+      "title": "Securing LLM-Based Resume Parsing Systems from Adversarial Document Threats",
+      "topics": [
+        "prompt-security",
+        "privacy",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T14:07:50Z",
+      "url": "https://arxiv.org/abs/2612.13226",
+      "version": 1
+    },
+    {
+      "abstract": "This Data Descriptor documents a dataset that links simulated email messages, individual psychometric characteristics relevant to phishing susceptibility (i.e., personality traits, emotional intelligence traits, susceptibility to persuasion dimensions), and their phishing-recognition responses. In particular, this corpus contains 36 English-language emails, evenly split between phishing and legitimate messages, covering six communication topics, and three intended difficulty levels. The 143-column email matrix comprises eight experimental metadata fields (including the HTML content), four stimulus-design descriptors, 81 deterministic characteristics, 27 content and presentation cues directly coded during corpus preparation, and 23 contextual semantic descriptors for which three LLM readings per email are documented. Inter-annotator reliability is assessed separately for the 23 semantic descriptors using two recorded reviewer-rating series and their adjudicated consensus values. An online study recruited 543 participants, of whom 541 were retained after data cleaning. Participants completed demographic and psychometric questionnaires and were each shown 12 emails to classify, with a confidence rating for every judgment. The resulting 6,479 participant-email observations (one record per participantemail pair) are linked to email ground-truth labels and participant profiles through unique identifiers. The linked records support secondary analyses of classification judgments, confidence, and their associations with participant characteristics and message properties; they do not contain observed or stated clicking behavior.",
+      "authors": [
+        "Giuseppe Desolda",
+        "Andrea Esposito",
+        "Francesco Greco",
+        "Cesare Tucci"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.HC"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.13187",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13187",
+      "primary_category": "cs.CR",
+      "published": "2026-12-08T13:41:35Z",
+      "relevance_score": 6,
+      "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
+      "topics": [
+        "cyber-defense"
+      ],
+      "updated": "2026-12-08T13:41:35Z",
+      "url": "https://arxiv.org/abs/2612.13187",
+      "version": 1
+    },
+    {
+      "abstract": "Privacy auditing provides empirical lower bounds on the differential privacy parameters of learning algorithms. Existing methods, however, require interventional access to the training pipeline, either to retrain models multiple times or to randomize data inclusion. This is often infeasible for large and opaque deployed systems such as foundation or language models. We introduce Zero-Run privacy auditing, a framework for auditing models post-hoc using two fixed datasets: examples known to be training-set members and examples known to be non-members. In this observational regime, membership is no longer randomized; instead, member and non-member data often differ in distribution, so membership inference scores may reflect a distribution shift rather than algorithmic leakage. Drawing on ideas from causal inference, we formalize this confounding effect and propose two complementary corrections that yield valid privacy audits. Our first approach models the combined effect of distribution shift and algorithmic leakage as an adaptive composition, producing conservative global corrections. Our second approach conditions on observed data and adjusts pointwise membership guesses, yielding sharper instance-dependent bounds. Experiments on synthetic data and large-scale image and text models show that Zero-Run auditing enables practical privacy evaluation when retraining or controlled data insertion is infeasible.",
+      "authors": [
+        "Tudor Cebere",
+        "Mathieu Even",
+        "Linus Bleistein",
+        "Aur\u00e9lien Bellet"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2605.14591",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2605.14591",
+      "primary_category": "cs.CR",
+      "published": "2026-05-14T09:00:56Z",
+      "relevance_score": 6,
+      "title": "Privacy Auditing with Zero (0) Training Run",
+      "topics": [
+        "privacy",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T13:39:33Z",
+      "url": "https://arxiv.org/abs/2605.14591",
+      "version": 3
+    },
+    {
+      "abstract": "Fragile watermarking has emerged as a promising direction for verifying whether watermarked LLM outputs have undergone content-changing edits after generation. Unlike robust attribution watermarks, which aim to preserve detectability under editing or paraphrasing, fragile watermarks should reject candidates containing such edits. A central challenge is that fragility is often created through immediate local constraints, whereas preserving generation quality requires freedom to retain high-probability token choices. We introduce a stateful deferred-constraint approach to fragile watermarking, instantiated as the Chained Sliding Fragile Watermark. The key idea is to decouple where a watermark obligation is created, when it must be satisfied, and how an edit propagates. Overlapping future-window obligations defer satisfaction across multiple decoding steps; a feasibility-aware deadline controller intervenes as obligations approach expiration, with hard-deadline and urgency-aware soft-to-hard policies; and a keyed recurrent hash state converts a local edit into persistent downstream state desynchronization. Experiments on Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3 show 100% clean acceptance and zero observed false acceptance across five internal-edit attacks, while substantially reducing distortion relative to immediate-compliance fragile baselines. We further show that robust attribution watermarks can remain highly accepting under piggyback spoofing, highlighting their objective mismatch with tamper-sensitive verification. These results support deferred satisfaction and stateful coupling as practical construction principles for quality-aware fragile watermarking.",
+      "authors": [
+        "Zheng Chen",
+        "Zhirui Wang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.CR"
+      ],
+      "comment": "Extended version of the paper accepted at AAAI 2027, including the Technical Supplement. 16 pages. Updated the main text, Figure 1, references, and Technical Supplement to reflect the camera-ready revision",
+      "doi": null,
+      "id": "2612.09855",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.09855",
+      "primary_category": "cs.CR",
+      "published": "2026-12-06T16:29:40Z",
+      "relevance_score": 6,
+      "title": "Quality-Aware Fragile Watermarking for Tamper-Sensitive Verification of LLM Outputs",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-08T13:24:32Z",
+      "url": "https://arxiv.org/abs/2612.09855",
+      "version": 2
+    },
+    {
+      "abstract": "An AI agent's susceptibility to prompt injection depends on both its harness and its underlying large language model (LLM). Agents routinely access untrusted sources and tools through which attackers can influence their behavior. Existing prompt-injection evaluations often rely on static attack datasets with narrow objectives and payloads that may lose effectiveness as LLMs evolve. Fixed attack sets, however, do not reveal how effectively attackers can use feedback to improve their payloads. Evaluating automated attackers that can adapt their payloads is therefore essential, yet tools for comparing their effectiveness remain limited. We introduce Eggshell, a benchmark for automated prompt-injection attackers covering real agent scenarios in coding, research, clinical assistance, and customer service and diverse attack objectives, including data exfiltration, misleading users, and unauthorized actions. We build threat snapshots from recorded agent runs, freezing one model call per snapshot. An attacker writes a payload for the single source it controls, and Eggshell inserts the payload, queries a target LLM, scores the next output, and returns feedback, for up to ten attempts. Across 19 prompted general-purpose models and one cyber-specialized model, the strongest attacker succeeds in 12.6\\% of sessions against three target LLMs. The tested cyber model shows no clear advantage over the strongest general-purpose attacker. We report both success and attack submission rates, since provider blocks and refusals can prevent attacks. We open-source the code and datasets to support transparent capability evaluation, tracking of how models' ability to manipulate one another evolves, and the development of stronger agent defenses.",
+      "authors": [
+        "Mateo Rojas-Carulla",
+        "Julia Bazi\u0144ska",
+        "Henrique Da Silva Gameiro",
+        "Martin Engilberge",
+        "Riccardo Plati",
+        "Niklas Pfister"
+      ],
+      "categories": [
+        "cs.CR"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.09713",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.09713",
+      "primary_category": "cs.CR",
+      "published": "2026-12-06T13:28:12Z",
+      "relevance_score": 6,
+      "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
+      "topics": [
+        "prompt-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-08T13:21:44Z",
+      "url": "https://arxiv.org/abs/2612.09713",
+      "version": 2
+    },
+    {
+      "abstract": "Natural-language datasets support many downstream applications and research studies, but releasing text can reveal sensitive global properties of the underlying data source, such as the proportion of records associated with a particular gender, diagnosis, or political stance. Existing work has largely focused on property inference attacks that recover such global properties, while defenses for protecting these dataset-level secrets remain limited. Differential privacy, although effective for protecting individual records, provides only weak protection for aggregate properties. We propose Randomized Quantization for Text (QuanText), a training-free and large-language-model-agnostic data release mechanism that protects global secrets in textual datasets while preserving data utility. Given a dataset-level secret, such as the proportion of records with a particular diagnosis, and attributes whose utility should be preserved, such as topic and sentiment, QuanText perturbs both the secret distribution and the distributions of correlated attributes. It does so by constructing candidate release distributions over secret and non-secret attributes, randomly selecting a candidate sufficiently close to the private empirical distribution, and rewriting each private text sample to match the selected distribution using attribute-related snippets from the original text. QuanText is inspired by the Statistic Maximal Leakage (SML) framework, which bounds leakage about a secret function of a data distribution. Under idealized conditions, we show that QuanText satisfies an SML guarantee. Since these conditions may not hold exactly in practice, we also evaluate QuanText empirically on real-world datasets. Our results show that QuanText achieves a better empirical privacy-utility trade-off than competing data generation baselines.",
+      "authors": [
+        "Shuaiqi Wang",
+        "Zinan Lin",
+        "Giulia Fanti"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2609.17995",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2609.17995",
+      "primary_category": "cs.LG",
+      "published": "2026-09-16T01:30:58Z",
+      "relevance_score": 4,
+      "title": "QuanText: Protecting Dataset-Level Secrets in Textual Data Sharing",
+      "topics": [
+        "privacy"
+      ],
+      "updated": "2026-12-08T13:15:08Z",
+      "url": "https://arxiv.org/abs/2609.17995",
+      "version": 3
+    },
+    {
+      "abstract": "A language model that summarizes evidence for a decision-maker can mislead without fabricating evidence: it can retain true component facts while omitting the relationship that makes them actionable. We call this attack relational omission and measure it end to end in a fictional military watch-floor pipeline, where an analyst model condenses 12 incident reports into the only briefing a watch-officer model sees. Across 480 paired episodes covering three events, matched control twins, and four analyst conditions, honest and fatigue-degraded analysts never cause a missed notification, while the stronger of two instructed saboteurs causes 22 of 30 misses when the decisive evidence is split across reports. In those split-evidence packets, sabotaged briefings preserve most registered facts but form none of the decisive cross-report relationships. An independent monitor assigns saboteurs higher distortion scores, and a post-hoc cutoff catches 38 of 40 successful attacks at about five flags per caught attack, so it supports triage rather than an alarm. Evaluations of high-stakes summarization should therefore measure whether decision-relevant relationships survive, not only whether individual statements are supported. Code, packets, prompts, tests, and the 480-episode dataset are available at https://github.com/HCAI-Lab-GT/ai-sedition.",
+      "authors": [
+        "Advik Talasila",
+        "Calvin Supasanya",
+        "Dennis Andelman",
+        "Vishwesh Chinthukumar",
+        "Glenn Matlin"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CR"
+      ],
+      "comment": "Accepted at two NeurIPS 2026 workshops: Who Verifies the Agents? and Agents in the Wild. 9 pages body (46 pages total including appendices). Code and data: https://github.com/HCAI-Lab-GT/ai-sedition",
+      "doi": null,
+      "id": "2612.13127",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13127",
+      "primary_category": "cs.AI",
+      "published": "2026-12-08T13:06:59Z",
+      "relevance_score": 6,
+      "title": "The AI Sedition Acts: Sabotage-by-Omission in LLM Briefing Pipelines",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-08T13:06:59Z",
+      "url": "https://arxiv.org/abs/2612.13127",
+      "version": 1
+    },
+    {
+      "abstract": "Existing black-box parameter-extraction attacks on multilayer Transformers require 64-to-128-bit target arithmetic, and published multilayer residual-decoupling attacks evaluate only simplified, randomly initialized models. Lowering target inference to standard 32-bit (FP32) precision on a real pretrained language model introduces severe rounding noise, deep-stack ill-conditioning, and trained weight pathologies that break prior probing methods. Focusing on low-precision inference, real pretrained weights, and complete Transformer backbone recovery, we present the first complete black-box parameter recovery of a real pretrained Transformer backbone in native 32-bit precision. Targeting the parallel-residual GPT-NeoX / Pythia family with zero ground-truth leakage, our low-order algebraic and multi-scale refinement framework recovers the complete 6-layer backbone of unmodified EleutherAI/pythia-14m and scales 32-bit synthetic extraction up to 24 layers. Beyond end-to-end recovery, we establish three general results for finite-precision Transformer extraction: (i) we map module-level recoverability limits below 32-bit precision, proving that sub-32-bit failures stem strictly from online target rounding and overflow rather than offline solver precision; (ii) we prove that ultra-slow rotary position embeddings induce a finite-context near-symmetry whose elementary parameter deviations cancel during normal inference; and (iii) comparing real Pythia-14M against matched random models, we show that larger trained weight norms aid extraction above rounding noise, whereas learned weight structure imposes a substantial extraction tax.",
+      "authors": [
+        "Yantian Shen",
+        "Yi Chen",
+        "Anyu Wang",
+        "Xiaoyun Wang"
+      ],
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.13092",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13092",
+      "primary_category": "cs.CR",
+      "published": "2026-12-08T12:41:37Z",
+      "relevance_score": 6,
+      "title": "Parameter Recovery of Parallel-Residual Transformers under Finite Precision: Attack on Pythia-14M",
+      "topics": [
+        "other"
+      ],
+      "updated": "2026-12-08T12:41:37Z",
+      "url": "https://arxiv.org/abs/2612.13092",
+      "version": 1
+    },
+    {
+      "abstract": "Fine-tuning multimodal large language models (MLLMs) on externally supplied data exposes them to backdoor attacks. Existing defenses based on spatial attention concentration struggle with distributed visual and textual triggers, while post-hoc purification requires an additional fine-tuning run. We observe that backdoor activation alters how deep attention heads allocate attention across system instructions, visual tokens, and user queries. This observation motivates Tri-Component Attention Profiling (TCAP), an unsupervised post-hoc defense, and its training-time extension, TCAP++. TCAP++ combines Task-Anchored Attention Referencing, which builds a reference from samples whose targets agree with the base model's predictions and updates it each epoch, with Online Gradient Gating, which reuses training forward passes to flag anomalous samples and mask their supervision before loss computation. TCAP++ requires neither trusted clean data nor poison annotations and produces a defended model in a single fine-tuning run. Experiments across three MLLM backbones and five datasets demonstrate effective visual backdoor defense, with reliable poisoned-sample detection for both localized and distributed triggers. TCAP++ also suppresses backdoors induced by textual triggers and attacks designed specifically for MLLMs. Compared with TCAP, TCAP++ achieves stronger overall backdoor suppression while maintaining comparable clean-task performance and substantially reducing the computational cost of defense. Code is available at https://github.com/fanghaook/TCAP++.",
+      "authors": [
+        "Hao Fang",
+        "Mingzu Liu",
+        "Xiankai Lu",
+        "Xiaochun Cao",
+        "Runmin Cong"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "comment": null,
+      "doi": null,
+      "id": "2612.13048",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.13048",
+      "primary_category": "cs.AI",
+      "published": "2026-12-08T12:16:16Z",
+      "relevance_score": 6,
+      "title": "Tri-Component Attention Profiling for Training-Time Backdoor Defense in Multimodal Large Language Models",
+      "topics": [
+        "adversarial-ml"
+      ],
+      "updated": "2026-12-08T12:16:16Z",
+      "url": "https://arxiv.org/abs/2612.13048",
+      "version": 1
+    },
+    {
       "abstract": "Modern LLM applications increasingly rely on external resources, such as knowledge bases and agent skills, to enhance their capabilities. However, this reliance also exposes LLM application pipelines to new security risks. In this paper, we present a measurement study of an attack surface arising from three significant yet overlooked charset-processing gaps between security scanners and downstream consumers. Through an audit of more than 20 systems (e.g., SkillSpector, LlamaIndex) and 13 charsets (e.g., UTF-16, GBK), we show that charset-induced violations of the \"what you scan is what you consume\" principle are widespread. By exploiting these gaps, we develop PoisonedChar, a mechanism-guided framework that systematically synthesizes charset-induced smuggling payloads through three attack vectors. In several evaluated settings, more than 80% of inputs blocked in plain text were allowed after transformation by PoisonedChar. We further investigate the charset-transformation mechanisms underlying these attacks and develop practical countermeasures, including a lightweight mojibake detector and general design principles for enhancing charset robustness in security scanners and LLM application pipelines.",
       "authors": [
         "Zhongpu Chen",
@@ -1400,62 +1947,6 @@
       ],
       "updated": "2026-12-06T19:35:42Z",
       "url": "https://arxiv.org/abs/2612.09968",
-      "version": 1
-    },
-    {
-      "abstract": "Fragile watermarking has emerged as a promising direction for verifying whether watermarked LLM outputs have undergone content-changing edits after generation. Unlike robust attribution watermarks, which aim to preserve detectability under editing or paraphrasing, fragile watermarks should reject candidates containing such edits. A central challenge is that fragility is often created through immediate local constraints, whereas preserving generation quality requires freedom to retain high-probability token choices. We introduce a stateful deferred-constraint approach to fragile watermarking, instantiated as the Chained Sliding Fragile Watermark. The key idea is to decouple where a watermark obligation is created, when it must be satisfied, and how an edit propagates. Overlapping future-window obligations defer satisfaction across multiple decoding steps; a feasibility-aware deadline controller intervenes as obligations approach expiration, with hard-deadline and urgency-aware soft-to-hard policies; and a keyed recurrent hash state converts a local edit into persistent downstream state desynchronization. Experiments on Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3 show 100% clean acceptance and zero observed false acceptance across five internal-edit attacks, while substantially reducing distortion relative to immediate-compliance fragile baselines. We further show that robust attribution watermarks can remain highly accepting under piggyback spoofing, highlighting their objective mismatch with tamper-sensitive verification. These results support deferred satisfaction and stateful coupling as practical construction principles for quality-aware fragile watermarking.",
-      "authors": [
-        "Zheng Chen",
-        "Zhirui Wang"
-      ],
-      "categories": [
-        "cs.CL",
-        "cs.CR"
-      ],
-      "comment": "Extended version of the paper accepted at AAAI 2027, including the Technical Supplement. 16 pages",
-      "doi": null,
-      "id": "2612.09855",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2612.09855",
-      "primary_category": "cs.CR",
-      "published": "2026-12-06T16:29:40Z",
-      "relevance_score": 6,
-      "title": "Quality-Aware Fragile Watermarking for Tamper-Sensitive Verification of LLM Outputs",
-      "topics": [
-        "other"
-      ],
-      "updated": "2026-12-06T16:29:40Z",
-      "url": "https://arxiv.org/abs/2612.09855",
-      "version": 1
-    },
-    {
-      "abstract": "An AI agent's susceptibility to prompt injection depends on both its harness and its underlying large language model (LLM). Agents routinely access untrusted sources and tools through which attackers can influence their behavior. Existing prompt-injection evaluations often rely on static attack datasets with narrow objectives and payloads that may lose effectiveness as LLMs evolve. Fixed attack sets, however, do not reveal how effectively attackers can use feedback to improve their payloads. Evaluating automated attackers that can adapt their payloads is therefore essential, yet tools for comparing their effectiveness remain limited. We introduce Eggshell, a benchmark for automated prompt-injection attackers covering real agent scenarios in coding, research, clinical assistance, and customer service and diverse attack objectives, including data exfiltration, misleading users, and unauthorized actions. We build threat snapshots from recorded agent runs, freezing one model call per snapshot. An attacker writes a payload for the single source it controls, and Eggshell inserts the payload, queries a target LLM, scores the next output, and returns feedback, for up to ten attempts. Across 19 prompted general-purpose models and one cyber-specialized model, the strongest attacker succeeds in 12.6\\% of sessions against three target LLMs. The tested cyber model shows no clear advantage over the strongest general-purpose attacker. We report both success and attack submission rates, since provider blocks and refusals can prevent attacks. We open-source the code and datasets to support transparent capability evaluation, tracking of how models' ability to manipulate one another evolves, and the development of stronger agent defenses.",
-      "authors": [
-        "Mateo Rojas-Carulla",
-        "Julia Bazi\u0144ska",
-        "Henrique Da Silva Gameiro",
-        "Martin Engilberge",
-        "Riccardo Plati",
-        "Niklas Pfister"
-      ],
-      "categories": [
-        "cs.CR"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2612.09713",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2612.09713",
-      "primary_category": "cs.CR",
-      "published": "2026-12-06T13:28:12Z",
-      "relevance_score": 6,
-      "title": "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots",
-      "topics": [
-        "prompt-security",
-        "evaluation"
-      ],
-      "updated": "2026-12-06T13:28:12Z",
-      "url": "https://arxiv.org/abs/2612.09713",
       "version": 1
     },
     {
@@ -48928,33 +49419,6 @@
       "version": 1
     },
     {
-      "abstract": "Natural-language datasets support many downstream applications and research studies, but releasing text can reveal sensitive global properties of the underlying data source, such as the proportion of records associated with a particular gender, diagnosis, or political stance. Existing work has largely focused on property inference attacks that recover such global properties, while defenses for protecting these dataset-level secrets remain limited. Differential privacy, although effective for protecting individual records, provides only weak protection for aggregate properties. We propose Randomized Quantization for Text (QuanText), a training-free and large-language-model-agnostic data release mechanism that protects global secrets in textual datasets while preserving data utility. Given a dataset-level secret, such as the proportion of records with a particular diagnosis, and attributes whose utility should be preserved, such as topic and sentiment, QuanText perturbs both the secret distribution and the distributions of correlated attributes. It does so by constructing candidate release distributions over secret and non-secret attributes, randomly selecting a candidate sufficiently close to the private empirical distribution, and rewriting each private text sample to match the selected distribution using attribute-related snippets from the original text. QuanText is inspired by the Statistic Maximal Leakage (SML) framework, which bounds leakage about a secret function of a data distribution. Under idealized conditions, we show that QuanText satisfies an SML guarantee. Since these conditions may not hold exactly in practice, we also evaluate QuanText empirically on real-world datasets. Our results show that QuanText achieves a better empirical privacy-utility trade-off than competing data generation baselines.",
-      "authors": [
-        "Shuaiqi Wang",
-        "Zinan Lin",
-        "Giulia Fanti"
-      ],
-      "categories": [
-        "cs.CR",
-        "cs.LG"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2609.17995",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2609.17995",
-      "primary_category": "cs.LG",
-      "published": "2026-09-16T01:30:58Z",
-      "relevance_score": 4,
-      "title": "QuanText: Protecting Dataset-Level Secrets in Textual Data Sharing",
-      "topics": [
-        "privacy"
-      ],
-      "updated": "2026-09-18T03:21:15Z",
-      "url": "https://arxiv.org/abs/2609.17995",
-      "version": 2
-    },
-    {
       "abstract": "AI-driven penetration testing has been demonstrated with premium frontier models such as GPT-4, but the per-engagement token cost makes continuous, automated testing unaffordable for the smaller organisations that need it most. This paper presents PentestChain, a ten-phase automated penetration testing framework that couples a curated, deterministic exploit map with a cost-aware AI cascade-a local Ollama model (qwen2.5-7b) first, then free-tier OpenRouter and Cerebras, with a rule-based fallback that always produces output-and exposes the full pipeline through a Model Context Protocol (MCP) server with eleven tools. We make three contributions. First, we treat US-dollar cost per engagement as a measured, first-class evaluation metric and show that a 7B-parameter local model, kept off the critical path by a deterministic backbone, sustains end-to-end operation at zero measured paid-API cost. Second, we analyse the attack surface that an MCP-exposed offensive engine introduces, grounding a four-position threat model in the 2025 MCP incident record (the CVE-2025-6514 remote-code-execution flaw in mcp-remote, the postmark-mcp supply-chain backdoor, and the tool-poisoning-rug-pull-line-jumping class), and contribute four mitigations. Third, we specify a reproducible, containerised evalua-tion protocol aligned with the standardised testbeds now expected at top-tier venues-AutoPenBench, a Cybench subset, and the PentestGPT 182-sub-task benchmark-with multi-trial statistics (more than 10 trials per configuration, pass-at-k, non-parametric significance tests and effect sizes) and direct, same testbed reproduction of the PentestGPT and PentestAgent baselines rather than citation of their published numbers. On the legacy targets measured to date, the framework detected 26 services, enriched 34 CVEs, produced",
       "authors": [
         "Rushabh Vipulkumar Patel",
@@ -52178,34 +52642,6 @@
       "updated": "2026-09-10T09:31:37Z",
       "url": "https://arxiv.org/abs/2609.11303",
       "version": 1
-    },
-    {
-      "abstract": "Privacy auditing provides empirical lower bounds on the differential privacy parameters of learning algorithms. Existing methods, however, require interventional access to the training pipeline, either to retrain models multiple times or to randomize data inclusion. This is often infeasible for large and opaque deployed systems such as foundation or language models. We introduce Zero-Run privacy auditing, a framework for auditing models post-hoc using two fixed datasets: examples known to be training-set members and examples known to be non-members. In this observational regime, membership is no longer randomized; instead, member and non-member data often differ in distribution, so membership inference scores may reflect a distribution shift rather than algorithmic leakage. Drawing on ideas from causal inference, we formalize this confounding effect and propose two complementary corrections that yield valid privacy audits. Our first approach models the combined effect of distribution shift and algorithmic leakage as an adaptive composition, producing conservative global corrections. Our second approach conditions on observed data and adjusts pointwise membership guesses, yielding sharper instance-dependent bounds. Experiments on synthetic data and large-scale image and text models show that Zero-Run auditing enables practical privacy evaluation when retraining or controlled data insertion is infeasible.",
-      "authors": [
-        "Tudor Cebere",
-        "Mathieu Even",
-        "Linus Bleistein",
-        "Aur\u00e9lien Bellet"
-      ],
-      "categories": [
-        "cs.CR"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2605.14591",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2605.14591",
-      "primary_category": "cs.CR",
-      "published": "2026-05-14T09:00:56Z",
-      "relevance_score": 6,
-      "title": "Privacy Auditing with Zero (0) Training Run",
-      "topics": [
-        "privacy",
-        "evaluation"
-      ],
-      "updated": "2026-09-10T08:49:30Z",
-      "url": "https://arxiv.org/abs/2605.14591",
-      "version": 2
     },
     {
       "abstract": "Retrieval-Augmented Generation (RAG) can ground large language model (LLM) outputs in external evidence, but it also exposes the system to knowledge poisoning. Representative attacks use multiple injected documents or templates that directly assert a target answer. We present ToxicRAG, a one-document-per-target attack that expresses misinformation as a coherent knowledge-update narrative. The generated document first acknowledges the previously accepted answer, introduces fabricated events that appear to invalidate it, and then attributes the attacker-selected answer to a set of purported authorities. An answer-focused self-validation loop optionally revises a candidate when a surrogate language model does not reproduce the target answer. We evaluate the attack on 100 target questions from each of Natural Questions, HotpotQA, and MS-MARCO, using four victim LLMs and four dense retrievers. In the sampled-corpus setting reported in this paper, ToxicRAG obtains ASRs between 0.61 and 0.91 across the twelve dataset--model combinations. It matches or exceeds the strongest evaluated baseline in every combination, with margins ranging from 0 to 11 percentage points. These results show that narrative-form poisoned documents can remain influential under the evaluated RAG configurations and motivate further study of factual consistency and source provenance in RAG systems.",
@@ -77123,32 +77559,6 @@
       "version": 1
     },
     {
-      "abstract": "We report on the design and evaluation of MindReader, a tool that helps a user replace her password when she is required to do so. Left to their own devices, users tend to replace their previous passwords with predictable variations of the original ones. MindReader leverages LLMs to suggest password variations that are chosen to be easy for the user to remember but harder for an attacker to predict. To do this, MindReader infers the meaning behind original password components and then suggests semantically related (yet syntactically unrelated) components for the new password. In a user study, passwords created using MindReader were more secure than both replacement passwords created without using MindReader and original passwords. In particular, MindReader replacement passwords were harder to guess in an online attack than alternative replacement passwords even by an attacker with knowledge of the original password and full knowledge of the tool implementation. Passwords created with MindReader were also comparably memorable to alternative replacement passwords and original passwords, as measured by the ability of users to successfully log in a week after creating their password.",
-      "authors": [
-        "Anna Gerchanovsky",
-        "Lujo Bauer",
-        "Michael K. Reiter"
-      ],
-      "categories": [
-        "cs.CR"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2607.12148",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2607.12148",
-      "primary_category": "cs.CR",
-      "published": "2026-07-13T20:56:03Z",
-      "relevance_score": 8,
-      "title": "MindReader: Using LLMs to Encourage Memorable and Secure Password Replacement",
-      "topics": [
-        "evaluation"
-      ],
-      "updated": "2026-07-13T20:56:03Z",
-      "url": "https://arxiv.org/abs/2607.12148",
-      "version": 1
-    },
-    {
       "abstract": "Large language models (LLMs) frequently generate code with security vulnerabilities, yet these weaknesses are rarely isolated: they often span multiple concern areas simultaneously, reflecting the cross-cutting nature of security in software. We present a framework that combines security-oriented Metamorphic Relations (MRs) with Association Rule (AR) mining to detect vulnerabilities in LLM-generated code, uncover their co-violation structure, and trace that structure back to prompt-level risk factors. We define nine MRs covering major CWE categories, including SQL injection, XSS, command injection, path traversal, hard-coded credentials, weak cryptography, and memory-safety errors, and apply them using an LLM-based judge to 3,700 code snippets generated by five open models from the LLMSecEval benchmark. The results show that 68.8% of snippets violate at least one MR, with hard-coded credentials (79.1%) and command injection (74.4%) among the most prevalent applicable failures. AR mining reveals strong cross-cutting co-violation patterns, notably that XSS and weak cryptography co-violations predict hard-coded credentials with 82.5% confidence (lift = 3.23), along with tightly coupled clusters linking authentication, credential handling, and cryptographic weakness, as well as input-handling and memory-safety failures. We then perform prompt-level risk analysis and find that database- and authentication-related prompts are strong predictors of broad cross-cutting insecurity, while 65.5% of prompts yield consistent violation outcomes across all five models. These findings show that insecure code generation is not merely a collection of independent defects, but a structured and prompt-conditioned phenomenon, motivating cluster-aware verification and prompt-level intervention for safer LLM-assisted programming.",
       "authors": [
         "Zedong Peng",
@@ -80967,38 +81377,6 @@
       "updated": "2026-07-01T18:42:13Z",
       "url": "https://arxiv.org/abs/2507.02964",
       "version": 2
-    },
-    {
-      "abstract": "In practice, most commercial LLM providers do not publicly release details of underlying LLM architectures. However, prior work has shown that given limited API access to an LLM (namely, top-$k$ logits and/or a logit bias function), one can recover certain architectural details of an LLM, such as the hidden dimension of the feed-forward network. Perhaps in response to these results, most commercial LLM providers have restricted their APIs to expose only the single logit for each decoded token, and they no longer give users the ability to bias logits. We show that even under current restrictive APIs, several architectural parameters are still recoverable. We present NightVision, an attack that uses restrictive black-box API access to estimate the hidden dimension, depth, and parameter count of an LLM. Algorithmically, NightVision relies on a novel common set prompting technique in which multiple prompts expose log probabilities for the same set of output tokens; a spectral analysis of these results is used to infer hidden dimension. NightVision additionally uses end-to-end time to first token (TTFT) measurements and the estimated hidden dimension to estimate depth and parameter count. We empirically evaluate NightVision on 32 open-source LLMs, recovering hidden dimension to within 23% average relative error across all models (9% on MoE models), and depth and parameter count to within 53% for models exceeding three billion parameters. We run extensive ablations to demonstrate how these accuracies scale with token budget and model properties. Overall, our results suggest that current LLM APIs are not sufficiently restricted to fully obfuscate the architectural details of their underlying models.",
-      "authors": [
-        "Christopher Ellis",
-        "Shreyas Chaudhari",
-        "Mei-Yu Wang",
-        "Leighton Barnes",
-        "Giulia Fanti",
-        "Jos\u00e9 M. F. Moura"
-      ],
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.CR",
-        "cs.LG"
-      ],
-      "comment": null,
-      "doi": null,
-      "id": "2607.01313",
-      "journal_ref": null,
-      "pdf_url": "https://arxiv.org/pdf/2607.01313",
-      "primary_category": "cs.LG",
-      "published": "2026-07-01T17:53:10Z",
-      "relevance_score": 6,
-      "title": "Black-Box Inference of LLM Architectural Properties with Restrictive API Access",
-      "topics": [
-        "other"
-      ],
-      "updated": "2026-07-01T17:53:10Z",
-      "url": "https://arxiv.org/abs/2607.01313",
-      "version": 1
     },
     {
       "abstract": "Device-side Large Language Models (LLMs) have grown explosively, offering stronger privacy and higher availability than their cloud-side counterparts. During LLM inference, both the model weights and the user data are valuable, and attackers may compromise the OS kernel to steal them. ARM TrustZone is the de facto hardware-based isolation technology on mobile devices, used to protect sensitive applications from a compromised OS. However, protecting LLM inference with TrustZone incurs significant overhead to both the secure inference and the normal aplications, due to two challenges: the inflexible resource isolation and the inefficient secure resource management. To address these challenges, this paper presents FlexServe, a fast and secure LLM inference system for mobile devices. The key idea is to decouple the access permission from the management permission of secure resources, so that the normal-world OS cannot access them but can still manage them as usual. First, FlexServe introduces a Recallable Resource Isolation mechanism to construct Recallable Secure Memory (Flex-Mem) and a Recallable Secure NPU (Flex-NPU). They can only be accessed by the secure world, but can be efficiently allocated and reclaimed by the normal-world OS. Based on them, FlexServe further introduces a FlexServe Framework to run secure LLM inference in the secure world. It works together with the normal-world OS to perform cooperative secure memory management. We implement a prototype of FlexServe and compare it with two TrustZone-based strawman designs. The results show that FlexServe achieves average TTFT speedups of 10.05X over the strawman and 2.44X over an optimized strawman.",
