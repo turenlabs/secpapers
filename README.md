@@ -22,18 +22,18 @@ paper revisions, and regenerates this repository from stable source data.
 ## At a glance
 
 <!-- SECPAPERS:STATS:START -->
-**2829 papers** across **4 publication years**. Latest arXiv metadata update: **2026-12-11**.
+**2831 papers** across **4 publication years**. Latest arXiv metadata update: **2026-12-11**.
 
 | Topic | Papers |
 | --- | ---: |
-| [Prompt Injection &amp; Jailbreaks](papers.md#prompt-injection--jailbreaks) | 673 |
+| [Prompt Injection &amp; Jailbreaks](papers.md#prompt-injection--jailbreaks) | 675 |
 | [Agent &amp; Tool Security](papers.md#agent--tool-security) | 673 |
 | [Privacy &amp; Data Leakage](papers.md#privacy--data-leakage) | 450 |
 | [Safety, Alignment &amp; Misuse](papers.md#safety-alignment--misuse) | 661 |
 | [Adversarial ML, Poisoning &amp; Backdoors](papers.md#adversarial-ml-poisoning--backdoors) | 606 |
 | [Software &amp; Vulnerability Security](papers.md#software--vulnerability-security) | 813 |
 | [Malware, Phishing &amp; Cyber Defense](papers.md#malware-phishing--cyber-defense) | 336 |
-| [Evaluation, Benchmarks &amp; Red Teaming](papers.md#evaluation-benchmarks--red-teaming) | 1298 |
+| [Evaluation, Benchmarks &amp; Red Teaming](papers.md#evaluation-benchmarks--red-teaming) | 1299 |
 | [Other LLM Security](papers.md#other-llm-security) | 193 |
 <!-- SECPAPERS:STATS:END -->
 

@@ -1933,6 +1933,36 @@
       "version": 1
     },
     {
+      "abstract": "Vision language models read the text inside the images they are given, which lets an attacker hide instructions in a screenshot or a photo. A common defense is to screen each image with a second model before it is used. Current detectors, however, are judged by their accuracy on a fixed test set. That number does not tell a practitioner how often the threshold they actually deploy will let an attack through, and screening every image with a large model is expensive. We show that the thresholds detectors usually deploy break their own recall target, and that a certified threshold fixes this at little cost. Using Learn then Test, we pick a threshold that misses at most a chosen fraction of injected images with high probability. The same guarantee covers two-stage procedures that run a cheaper check first and send only flagged images to the full detector. We build a benchmark of screenshots and photos that contain either ordinary text or injected instructions, varying the wording, language, placement, size and contrast of the text. The injected instructions hijack Qwen3-VL-4B on about a third of the images, and a detector built on the same model separates them from the rest almost perfectly, while a standard text guard that reads the image through OCR catches far fewer. Even for the strong detector, choosing the threshold in the usual empirical way misses the recall target in nearly a third of resampled splits for the main detector, and in up to two thirds for the cheaper procedures. Certified thresholds almost never do. Checking images at low resolution first cuts the cost of screening by up to a quarter without weakening the guarantee. Tiling several images into a single check saves little, because the text becomes too small to read. The same limit shows on a harder set of faint, tiny text: the detector misses nearly every injection there, and none of them hijacked the model.",
+      "authors": [
+        "Orkhan Javadli",
+        "Anni Zimina",
+        "Javad Javadov"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "comment": "22 pages, 6 figures, 7 tables. Code, prompts, image metadata and all model outputs are in the ancillary files",
+      "doi": null,
+      "id": "2612.19168",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.19168",
+      "primary_category": "cs.CV",
+      "published": "2026-12-09T05:31:22Z",
+      "relevance_score": 8,
+      "title": "Detecting Visual Prompt Injection in Vision Language Models with a Recall Guarantee",
+      "topics": [
+        "prompt-security",
+        "evaluation"
+      ],
+      "updated": "2026-12-09T05:31:22Z",
+      "url": "https://arxiv.org/abs/2612.19168",
+      "version": 1
+    },
+    {
       "abstract": "The rapid proliferation of Large Language Models (LLMs) necessitates reliable watermarking techniques to identify AI-generated text and ensure appropriate attribution. While token-based watermarks are vulnerable to paraphrasing, a central challenge for semantic watermarking is to turn sentence meanings into a stable, well-calibrated document-level signal. To this end, we introduce SemField, a simple, training-free semantic watermark that embeds a continuous, linear signal directly into the sentence embedding space. Using a shared secret key to define a specific Gaussian direction, SemField iteratively evaluates candidate sentences and selects those that maximize the alignment of the cumulative document aggregate with this targeted direction. We also propose SemField-PL, a polarity-locked variant that first determines the optimal orientation from the initial sentence and continuously reinforces it throughout the generation process. The document-level aggregated formulation guarantees exact invariance to sentence reordering and provides theoretical bounds against structural tampering, such as sentence insertion and deletion. Lastly, with extensive evaluations across three models, we demonstrate that both variants outperform 12 recent baselines. Across clean detection and four paraphrasing attacks, both variants achieve a mean True Positive Rate (TPR) of 88.2% to 90.4% at a 1% False Positive Rate (FPR), all while maintaining comparable perplexity and naturalness as human-generated content. We open-source our implementation at https://github.com/declare-lab/SemField",
       "authors": [
         "Varun Gumma",
@@ -3699,6 +3729,37 @@
       "updated": "2026-12-07T08:35:30Z",
       "url": "https://arxiv.org/abs/2611.38925",
       "version": 2
+    },
+    {
+      "abstract": "Advances in video understanding broaden the applications of vision-language models (VLMs), but also expose them to jailbreak attacks through video inputs. Existing multimodal defenses face two challenges in videos. Attackers can hide a harmful request in a brief segment and use the surrounding video context to obscure it, while indiscriminate checks of local segments can lead to unnecessary refusals of legitimate requests. We observe that the visual contributions carried by attention change between query processing and response preparation, and that these changes tend to concentrate in the segments that convey the user's intended task. Based on this observation, we propose ScopeGuard, which uses contribution changes to extract variable-length video segments and jointly assesses risk from the selected segments and the full video. For uncertain cases, ScopeGuard examines the video and the model's candidate response before deciding whether to release it. Extensive experiments across four VLMs show that ScopeGuard averages over 97% defense success and offers a more favorable trade-off between safety and utility than four baseline defenses. We further demonstrate the effectiveness of temporal scoping against jailbreaks under varied video conditions.",
+      "authors": [
+        "Jingsong Wang",
+        "Tianshi Wang",
+        "Fengling Li",
+        "Jingjing Li",
+        "Xin Li",
+        "Lei Zhu"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.CV"
+      ],
+      "comment": "16 pages, including references and supplementary material",
+      "doi": null,
+      "id": "2612.19143",
+      "journal_ref": null,
+      "pdf_url": "https://arxiv.org/pdf/2612.19143",
+      "primary_category": "cs.CV",
+      "published": "2026-12-07T07:49:01Z",
+      "relevance_score": 6,
+      "title": "ScopeGuard: Defending Vision-Language Models against Video Jailbreaks via Temporal Scoping",
+      "topics": [
+        "prompt-security"
+      ],
+      "updated": "2026-12-07T07:49:01Z",
+      "url": "https://arxiv.org/abs/2612.19143",
+      "version": 1
     },
     {
       "abstract": "CICIoT2023, CICIoMT2024 and CIC IIoT 2025 are widely used intrusion detection benchmarks for IoT, medical-IoT and industrial-IoT networks. The published features of CICIoT2023 and CICIoMT2024 suffer from inaccurate traffic labelling, data leakage and limited feature representation. This work rebuilds the three datasets from their packet captures (4,482,456,728, 687,226,201 and 488,163,230 packets) using a unified extractor and releases them as IoT-PRISM, with four contributions. (1) Labels: each one-second bidirectional flow record carries a rule-derived reference label, preserves the original capture label and distinguishes ordinary traffic from attack traffic. (2) Leakage: fixed temporal splits with state-reset gaps prevent record, flow and historical context overlap. (3) Features: 209 documented features in eight groups describe each record and its 10-60 s context. A weighted audit of 782 sampled records by language-model reviewers confirms more than 99.99% of attack-labelled records and at least 98.2% of reference-benign records. (4) Combination: the three datasets share a unified feature schema and attack nomenclature. On CICIoMT2024, correcting labels reduces the benign false-positive rate from 8.11% to 0.36%, while the flow features improve category macro F1 from 0.770 to 0.920. IoT-PRISM (release 1.3) contains 27,780,501, 2,177,296 and 11,149,118 flow records, alongside corrected window records and sampling frames. Five benchmark tasks with reference results are provided. These datasets support controlled detector comparisons on laboratory traffic rather than claims of performance in deployed networks.",
